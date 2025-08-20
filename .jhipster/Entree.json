@@ -1,0 +1,40 @@
+{
+    "name": "Entree",
+    "fields": [
+        {
+            "fieldName": "dateEntree",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "quantite",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "referenceBLivraison",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "structureId",
+            "fieldType": "Long"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "produit",
+            "otherEntityRelationshipName": "entree",
+            "relationshipName": "produit",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190606163041",
+    "entityTableName": "entree",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

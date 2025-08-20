@@ -1,0 +1,262 @@
+<div>
+    <h2 id="page-heading">
+        <span>Facture Individuelle</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-facture-individuel" [routerLink]="['/facture-individuel/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Générer Facture Individuelle
+            </span>
+        </button>
+    </h2>
+    <br/>
+
+    <jhi-alert></jhi-alert>
+    <h4>Recherche</h4>
+
+    <div id="navcontainer"  [ngClass]="{'list-group-item': true, 'table-responsive': true}">
+        <div class="paction backgroundRechecher table-responsive">
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR">Date début</span>
+                        <input class="rechercheFacture" id="field_dateDebut" type="date" required
+                        placeholder="JJ/MM/AAAA"
+                        name="dateDebut"
+                        ngbDatepicker
+                        #dateDebutDp="ngbDatepicker"
+                        [(ngModel)]="dateDebut"/>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR">Date fin</span>
+                        <input class="rechercheFacture" id="field_dateFin" type="date" required
+                            placeholder="JJ/MM/AAAA"
+                            name="dateFin"
+                            ngbDatepicker
+                            #dateFinDp="ngbDatepicker"
+                            [(ngModel)]="dateFin"/>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+
+                    <span class="libR text-truncate">Code Assuré</span>
+                    <input class="R" type="text"  name="codeAssure" id="field_codeAssure"
+                        [(ngModel)]="codeAssure" placeholder="Code Assuré"/>
+                </li>
+            </ul>
+            <br /><br />
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">INA</span>
+                        <input class="R" id="field_ina" type="text"
+                                placeholder="Numéro Identité Nationnal"
+                                name="ina"
+                                [(ngModel)]="ina"/>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">Tél. assuré</span>
+                        <input class="R" id="field_telAssure" type="text"
+                                placeholder="Téléléphone assuré"
+                                name="telAssure"
+                                [(ngModel)]="telAssure"/>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+
+                    <span class="libR text-truncate">Tél. Accompagnant</span>
+                    <input class="R" type="text"  name="telAccompagnant" id="field_telAccompagnant"
+                        [(ngModel)]="telAccompagnant" placeholder="Tél. Accompagnant"/>
+                </li>
+            </ul>
+            <br /><br />
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">Type pièce</span>
+                        <select  name="typePiece" [(ngModel)]="typePiece" id="field_typePiece">
+                            <option value="CNI">CNI</option>
+                            <option value="PASSEPORT">PASSEPORT</option>
+                        </select>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">Pièce</span>
+                        <input class="R" id="field_piece" type="text"
+                                placeholder="Pièce"
+                                name="piece"
+                                [(ngModel)]="piece"/>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+                    <label  class="libR" for="field_convention" >Assureur</label>
+                    <select   id="field_assureur" name="assureur" [(ngModel)]="assureur">
+                        <option [ngValue]=""></option>
+                        <option [ngValue]="conv.assureur.id" *ngFor="let conv of conventions;" >{{conv.assureur.libelle}}</option>
+                    </select>
+
+                </li>
+            </ul>
+            <br /><br />
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">Nature facture</span>
+                        <select  name="natureFacture" [(ngModel)]="natureFacture" id="field_natureFacture">
+                            <option value=""></option>
+                            <option value="PRESTATION">Prestation</option>
+                            <option value="MEDICAMENT">Médicament</option>
+                        </select>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libR text-truncate">Service Traitant</span>
+                        <input class="R" id="field_serviceTraitant" type="text"
+                                placeholder="Service Traitant"
+                                name="serviceTraitant"
+                                [(ngModel)]="serviceTraitant"/>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+
+                    <span class="libR text-truncate">Etat</span>
+                    <select  name="etat" [(ngModel)]="etat" id="field_etat">
+                        <option value=""></option>
+                        <option value="SAISIE">SAISIE</option>
+                        <option value="GENERE">GENERE</option>
+                        <option value="TRAITE">TRAITE</option>
+                        <option value="ENVOYE">ENVOYE</option>
+                        <option value="RECEPTIONNE">RECEPTIONNE</option>
+                        <option value="ACCEPTE">ACCEPTE</option>
+                        <option value="REJETE">REJETE</option>
+                        <option value="REGLE">REGLE</option>
+                    </select>
+                </li>
+            </ul>
+            <br /><br />
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+                    <button type="button" id="jh-create-entity" class="btn btn-secondary boutonRecherche" (click)="recherche()">
+                        <fa-icon [icon]="'search'"></fa-icon>
+                        <span >
+                        Rechercher
+                        </span>
+                    </button>
+
+                </li>
+            </ul>
+            <br /><br /><br /><br />
+        </div>
+
+    </div>
+    <br />
+    <div class="paction">
+
+
+
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                      <span class="libMnt">Montant total  (XOF) &raquo;<span id="total_mntTotal" class="mtotal"> {{factureIndividuelsDetails?.montantTotal?.mntTotal?.toLocaleString('fr-FR')}}</span></span>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libMnt">Ticket modérateur (XOF) &raquo;<span id="total_mntTotal" class="mtotal"> {{factureIndividuelsDetails?.montantTotal?.ticketModerateur?.toLocaleString('fr-FR')}}</span></span>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+                        <span class="libMnt">Tiers payant (XOF) &raquo;<span id="total_mntTotal" class="mtotal"> {{factureIndividuelsDetails?.montantTotal?.tiersPayant?.toLocaleString('fr-FR')}}</span></span>
+                </li>
+            </ul>
+    </div>
+    <!-- <br />
+    <div class="paction">
+            <ul class="triplet">
+                <li class="first col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libMnt">Montant total  (XOF) &raquo;<span id="total_mntTotal" class="mtotal" > {{factureIndividuelsDetails?.montantTotal?.mntTotal}}</span></span>
+                </li>
+                <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+                        <span class="libMnt">Montant total ticket modérateur (XOF) &raquo;<span id="total_mntTotal" > {{factureIndividuelsDetails?.montantTotal?.ticketModerateur}}</span></span>
+                </li>
+                <li class="last col-sm-12 col-lg-4 col-md-6 R" >
+                        <span class="libMnt">Montant total tiers payant (XOF) &raquo;<span id="total_mntTotal" > {{factureIndividuelsDetails?.montantTotal?.tiersPayant}}</span></span>
+                </li>
+            </ul>
+    </div> -->
+
+    <div class="table-responsive" *ngIf="factureIndividuelsDetails">
+        <table class="table table-striped table-responsive" style="width: 100%">
+            <thead>
+            <tr >
+                <th ><span>Numéro</span> </th>
+                <th ><span>Montant</span> </th>
+                <th ><span>Ticket Moderateur</span> </th>
+                <th ><span>Tiers Payant</span> </th>
+                <!-- <th ><span>INA</span> </th> -->
+                <!-- <th ><span>Code Assuré</span> </th> -->
+                <th style="min-width: 15%;"><span>Assuré</span> </th>
+                <!-- <th><span>Tel Assuré</span> </th> -->
+                <!-- <th ><span>Service Traitant</span> </th> -->
+                <th style="min-width: 15%;"><span>Assureur</span> </th>
+                <th ><span>Nature Facture</span> </th>
+                <th ><span>Etat</span> </th>
+                <th style="min-width: 20%;"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let fd of factureIndividuelsDetails.factures">
+                <td>{{fd.facture.numero}}</td>
+                <td>{{fd.facture.montant?.toLocaleString('fr-FR')}}</td>
+                <td>{{fd.facture.ticketModerateur?.toLocaleString('fr-FR')}}</td>
+                <td>{{fd.facture.tiersPayant?.toLocaleString('fr-FR')}}</td>
+                <!-- <td ><div class="retourChariot">{{fd?.infosAssure?.ina}}</div></td> -->
+                <!-- <td>{{fd?.infosAssure?.codeAssure}}</td> -->
+                <td>{{fd?.infosAssure?.nom}} {{fd?.infosAssure?.prenom}}</td>
+                <!-- <td>{{fd.infosAssure.telephone}}</td> -->
+                <!-- <td>{{fd.facture.serviceTraitant}}</td> -->
+                <td>{{fd.assureur}}</td>
+                <td>{{fd.facture.natureFacture}}</td>
+                <td>{{fd.facture.etat}}</td>
+                <td class="col-lg-1 col-md-2 col-sm-3" >
+                    <div class="btn-group flex-btn-group-container">
+                        <div *ngIf="fd.facture.etat === 'GENERE' || fd.facture.etat === 'REJETE'; " style="margin-right: 20px ;">
+                            <button type="button"
+                                (click)="modifieFacture(fd.facture)"
+                                class="btn btn-outline-danger btn-sm"
+                                title="Annuler Facture">
+                                <fa-icon [icon]="'times'"></fa-icon>
+                                <span class="d-none d-md-inline"></span>
+                            </button>
+                            <!-- <button type="button"
+                                [routerLink]="['/facture-individuel', fd.facture.id, 'modify' ]"
+                                class="btn btn-outline-secondary btn-sm">
+                                <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                                <span class="d-none d-md-inline"></span>
+                            </button> -->
+                        </div>
+                        <div>
+                        <button *ngIf="fd.facture.etat !== 'ANNULE' ; " type="button"
+                            (click)="imprimePdf(fd.facture.id)"
+                            class="btn btn-outline-primary btn-sm"
+                            title="Imprimer">
+                            <i class="fa fa-print" aria-hidden="true"></i>
+                            <span class="d-none d-md-inline"></span>
+                        </button>
+                        <button type="button"
+                            (click)="affichePdf(fd.facture.id,fd.facture.etat)"
+                            class="btn btn-outline-info btn-sm"
+                            title="Détails">
+                            <i class="fa fa-eye" aria-hidden="true"></i>
+                            <span class="d-none d-md-inline"></span>
+                        </button>
+                        </div>
+
+
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="factureIndividuelsDetails.factures && factureIndividuelsDetails.factures.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+
+</div>

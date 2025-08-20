@@ -1,0 +1,105 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <!-- <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-client-heading">Create or edit a Client</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!client.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="client.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_nom">Nom</label>
+                    <input type="text" class="form-control" name="nom" id="field_nom"
+                        [(ngModel)]="client.nom" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_prenom">Prenom</label>
+                    <input type="text" class="form-control" name="prenom" id="field_prenom"
+                        [(ngModel)]="client.prenom" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_telephone">Telephone</label>
+                    <input type="text" class="form-control" name="telephone" id="field_telephone"
+                        [(ngModel)]="client.telephone" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_email">Email</label>
+                    <input type="text" class="form-control" name="email" id="field_email"
+                        [(ngModel)]="client.email" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_adresse">Adresse</label>
+                    <input type="text" class="form-control" name="adresse" id="field_adresse"
+                        [(ngModel)]="client.adresse" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_profession">Profession</label>
+                    <input type="text" class="form-control" name="profession" id="field_profession"
+                        [(ngModel)]="client.profession" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_personnePhysiqueId">Personne Physique Id</label>
+                    <input type="number" class="form-control" name="personnePhysiqueId" id="field_personnePhysiqueId"
+                        [(ngModel)]="client.personnePhysiqueId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_prestataireId">Prestataire Id</label>
+                    <input type="number" class="form-control" name="prestataireId" id="field_prestataireId"
+                        [(ngModel)]="client.prestataireId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typeBeneficiaireId">Type Beneficiaire Id</label>
+                    <input type="number" class="form-control" name="typeBeneficiaireId" id="field_typeBeneficiaireId"
+                        [(ngModel)]="client.typeBeneficiaireId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userIdInsert">User Id Insert</label>
+                    <input type="number" class="form-control" name="userIdInsert" id="field_userIdInsert"
+                        [(ngModel)]="client.userIdInsert" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateInsert">Date Insert</label>
+                    <div class="d-flex">
+                        <input id="field_dateInsert" type="datetime-local" class="form-control" name="dateInsert" [(ngModel)]="dateInsert" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userIdUpdate">User Id Update</label>
+                    <input type="number" class="form-control" name="userIdUpdate" id="field_userIdUpdate"
+                        [(ngModel)]="client.userIdUpdate" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_lastDateUpdate">Last Date Update</label>
+                    <div class="d-flex">
+                        <input id="field_lastDateUpdate" type="datetime-local" class="form-control" name="lastDateUpdate" [(ngModel)]="lastDateUpdate" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_numero">Numero</label>
+                    <input type="text" class="form-control" name="numero" id="field_numero"
+                        [(ngModel)]="client.numero" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typeClient">Type Client</label>
+                    <select class="form-control" id="field_typeClient" name="typeClient" [(ngModel)]="client.typeClient" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="typeClientOption.id === client.typeClient?.id ? client.typeClient : typeClientOption" *ngFor="let typeClientOption of typeclients; trackBy: trackTypeClientById">{{typeClientOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form> -->
+    </div>
+</div>

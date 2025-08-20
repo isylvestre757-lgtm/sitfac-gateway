@@ -1,0 +1,80 @@
+<div>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 *ngIf="settingsAccount">Paramètres utilisateur pour  [<b>{{settingsAccount.login}}</b>]</h2>
+
+            <div class="alert alert-success" *ngIf="success">
+                <strong>Paramètres enregistrés!</strong>
+            </div>
+
+            <jhi-alert-error></jhi-alert-error>
+
+            <form name="form" role="form" (ngSubmit)="save()" #settingsForm="ngForm" *ngIf="settingsAccount" novalidate>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="firstName">Prénom</label>
+                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Your first name"
+                           [(ngModel)]="settingsAccount.firstName" minlength=1 maxlength=50 #firstNameInput="ngModel" required>
+                    <div *ngIf="firstNameInput.dirty && firstNameInput.invalid">
+                        <small class="form-text text-danger"
+                           *ngIf="firstNameInput.errors.required">
+                           Votre prénom est requis.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="firstNameInput.errors.minlength">
+                           Votre prénom doit comporter au moins 1 caractère.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="firstNameInput.errors.maxlength">
+                           Votre prénom ne peut pas dépasser 50 caractères.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="lastName">Nom</label>
+                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Your last name"
+                           [(ngModel)]="settingsAccount.lastName" minlength=1 maxlength=50 #lastNameInput="ngModel" required>
+                    <div *ngIf="lastNameInput.dirty && lastNameInput.invalid">
+                        <small class="form-text text-danger"
+                           *ngIf="lastNameInput.errors.required">
+                           Votre nom est requis.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="lastNameInput.errors.minlength">
+                           Votre nom doit comporter au moins 1 caractère.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="lastNameInput.errors.maxlength">
+                           Votre nom ne peut pas dépasser 50 caractères.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="email">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Your email"
+                           [(ngModel)]="settingsAccount.email" minlength="5" maxlength="254" #emailInput="ngModel" email required>
+                    <div *ngIf="emailInput.dirty && emailInput.invalid">
+                        <small class="form-text text-danger"
+                           *ngIf="emailInput.errors.required">
+                           Votre email est requis.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="emailInput.errors.email">
+                           Votre email est invalide.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="emailInput.errors.minlength">
+                           Votre email doit comporter au moins 5 caractère.
+                        </small>
+                        <small class="form-text text-danger"
+                           *ngIf="emailInput.errors.maxlength">
+                           Votre email ne peut pas dépasser 100 caractères.
+                        </small>
+                    </div>
+                </div>
+                <button type="submit" [disabled]="settingsForm.form.invalid" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+</div>

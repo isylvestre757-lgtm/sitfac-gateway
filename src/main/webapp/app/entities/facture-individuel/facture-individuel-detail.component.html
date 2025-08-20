@@ -1,0 +1,131 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="factureIndividuel">
+            <h2><span>Facture Individuel</span> {{factureIndividuel.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Numero</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.numero}}</span>
+                </dd>
+                <dt><span>Insert Date</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.insertDate}}</span>
+                </dd>
+                <dt><span>Update Date</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.updateDate}}</span>
+                </dd>
+                <dt><span>Insert User Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.insertUserId}}</span>
+                </dd>
+                <dt><span>Update User Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.updateUserId}}</span>
+                </dd>
+                <dt><span>Version</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.version}}</span>
+                </dd>
+                <dt><span>Etat</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.etat}}</span>
+                </dd>
+                <dt><span>Mode Identification</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.modeIdentification}}</span>
+                </dd>
+                <dt><span>Type Piece</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.typePiece}}</span>
+                </dd>
+                <dt><span>Nimero Piece</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.nimeroPiece}}</span>
+                </dd>
+                <dt><span>Date Emission</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.dateEmission}}</span>
+                </dd>
+                <dt><span>Date Reception</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.dateReception}}</span>
+                </dd>
+                <dt><span>Montant</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.montant}}</span>
+                </dd>
+                <dt><span>Personne Physique Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.personnePhysiqueId}}</span>
+                </dd>
+                <dt><span>Prestataire Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.prestataireId}}</span>
+                </dd>
+                <dt><span>Point Prestation Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.pointPrestationId}}</span>
+                </dd>
+                <dt><span>Assureur Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.assureurId}}</span>
+                </dd>
+                <dt><span>Service Id</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.serviceId}}</span>
+                </dd>
+                <dt><span>Accompagnant Nom</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.accompagnantNom}}</span>
+                </dd>
+                <dt><span>Accompagnant Prenom</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.accompagnantPrenom}}</span>
+                </dd>
+                <dt><span>Accompagnant Cni</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.accompagnantCni}}</span>
+                </dd>
+                <dt><span>Accompagnant Relation</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.accompagnantRelation}}</span>
+                </dd>
+                <dt><span>Accompagnant Tel</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.accompagnantTel}}</span>
+                </dd>
+                <dt><span>Service Traitant</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.serviceTraitant}}</span>
+                </dd>
+                <dt><span>Ticket Moderateur</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.ticketModerateur}}</span>
+                </dd>
+                <dt><span>Tiers Payant</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.tiersPayant}}</span>
+                </dd>
+                <dt><span>Nature Facture</span></dt>
+                <dd>
+                    <span>{{factureIndividuel.natureFacture}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/facture-individuel', factureIndividuel.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

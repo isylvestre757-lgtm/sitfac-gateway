@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-prestataire-soins-heading">Prestataire Soins</h2>
+            <div>
+                <jhi-alert></jhi-alert>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_nom">Nom</label>
+                    <input type="text" class="form-control" name="nom" id="field_nom"
+                        [(ngModel)]="prestataireSoins.nom" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_prenom">Prénom</label>
+                    <input type="text" class="form-control" name="prenom" id="field_prenom"
+                        [(ngModel)]="prestataireSoins.prenom" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_sexe">Sexe</label>
+                    <select class="form-control" name="sexe" [(ngModel)]="prestataireSoins.sexe" id="field_sexe" required>
+                        <option value=""></option>
+                        <option value="MASCULIN">Masculin</option>
+                        <option value="FEMININ">Féminin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_adresse">Adresse</label>
+                    <input type="text" class="form-control" name="adresse" id="field_adresse"
+                        [(ngModel)]="prestataireSoins.adresse" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_telephone">Téléphone</label>
+                    <input type="text" class="form-control" name="telephone" id="field_telephone"
+                        [(ngModel)]="prestataireSoins.telephone" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateNaissance">Date Naissance</label>
+                    <div class="input-group">
+                        <input id="field_dateNaissance" type="text" class="form-control" name="dateNaissance" ngbDatepicker  #dateNaissanceDp="ngbDatepicker" [(ngModel)]="prestataireSoins.dateNaissance"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateNaissanceDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_email">Email</label>
+                    <input type="text" class="form-control" name="email" id="field_email"
+                        [(ngModel)]="prestataireSoins.email" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typePiece">Type Pièce</label>
+                    <select class="form-control" name="typePiece" [(ngModel)]="prestataireSoins.typePiece" id="field_typePiece" required>
+                        <option value=""></option>
+                        <option value="CNI">CNI</option>
+                        <option value="PASSPORT">PASSPORT</option>
+                        <option value="PERMIS">PERMIS</option>
+                        <option value="CARTE_CONSULAIRE">CARTE_CONSULAIRE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_piece">Pièce</label>
+                    <input type="text" class="form-control" name="piece" id="field_piece"
+                        [(ngModel)]="prestataireSoins.piece" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_etat">Etat</label>
+                    <select class="form-control" name="etat" [(ngModel)]="prestataireSoins.etat" id="field_etat" required>
+                        <option value=""></option>
+                        <option value="ACTIF">Actif</option>
+                        <option value="DESACTIF">Désactif</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_specialite">Spécialité</label>
+                    <input type="text" class="form-control" name="specialite" id="field_specialite"
+                        [(ngModel)]="prestataireSoins.specialite" />
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Retour</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

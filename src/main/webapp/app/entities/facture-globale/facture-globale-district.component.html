@@ -1,0 +1,180 @@
+<div>
+    <h2 id="page-heading">
+    <span>Factures Globales en instance</span>
+    </h2>
+
+    <div class="row">                                                            
+        <div class="col-md-7">
+            <h4>Période émission </h4>
+            <div class="input-group mb-4">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Date début</span>
+                </div>
+                <input type="date" class="form-control" name="start" [(ngModel)]="dateDebut" required/>
+                                                 
+                <div class="input-group-append">
+                    <span class="input-group-text">Date fin</span>
+                </div>
+                <input type="date" class="form-control" name="end" [(ngModel)]="dateFin" required/>
+                
+                <button type="submit" class="btn btn-info btn-md" (click)="search()">
+                    <fa-icon [icon]="'search'"></fa-icon>
+                    <!-- <span class="d-none d-md-inline">Rechercher</span> -->
+                </button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <h4>Factures globales</h4>
+            <div class="input-group mb-4">
+            <input type="text" placeholder="Numéro facture" [(ngModel)]="numero">
+                <button type="submit" class="btn btn-info btn-md" (click)="searchFacture()">
+                    <fa-icon [icon]="'search'"></fa-icon>
+                    <!-- <span class="d-none d-md-inline">Rechercher</span> -->
+                </button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <h4>Prestataires</h4>
+            <div class="input-group mb-4">
+                <select
+                          class="form-control"
+                          id="field_prestataire"
+                          name="prestataire"
+                          [(ngModel)]="prestataire"
+                          (change)="getFactureGlobaleByPrestataire(prestataire?.id)"
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="prestataireOption.id === prestataire?.id ? prestataire : prestataireOption"
+                            *ngFor="let prestataireOption of prestataires;"
+                          >
+                            {{prestataireOption.libelleStructure}}
+                          </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="input-group-btn float-right" >
+        <div class="btn-group" role="group" >
+            <button type="button" class="btn btn-lg btn-success"   (click)="exportXlsx()" data-toggle="tooltip" data-placement="top" title="Exporter le rapport">
+                <span>Export</span>
+                <fa-icon [icon]="'save'"></fa-icon>
+            </button>
+        </div>
+    </div> -->
+
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div>
+        <div class="table-responsive" *ngIf="factureGlobales">
+            <table class="table table-striped">
+                <thead>
+                    <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+                        <th ><span>Achéteur</span></th>
+                        <th ><span>Vendeur</span></th>
+                        <th jhiSortBy="dateEmission"> <fa-icon [icon]="'sort'"></fa-icon><span> Date édition </span></th>              
+                        <!-- <th > <span>Type facture </span> </th> -->
+                        <th jhiSortBy="numero"> <fa-icon [icon]="'sort'"></fa-icon><span>N° facture </span> </th>
+                        <th jhiSortBy="dateDebut"> <fa-icon [icon]="'sort'"></fa-icon><span>Période </span> </th>
+                        <!-- <th > <span>Nombre acte </span> </th>
+                        <th > <span>Nombre patient </span> </th> -->
+                        <th jhiSortBy="montant"> <fa-icon [icon]="'sort'"></fa-icon><span>Montant total </span> </th>
+                        <!-- <th > <span>Tiers-payant</span> </th>
+                        <th > <span>Ticket-modérateur</span> </th> -->
+                        <th jhiSortBy="etat"> <fa-icon [icon]="'sort'"></fa-icon><span>Etat </span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let factureGlobale of factureGlobales ;trackBy: trackId">
+                        <td>{{factureGlobale.assureur.structure?.libelle}}</td> 
+                        <td>{{factureGlobale.prestataire.structure?.libelle}}</td>    
+                        <td>{{factureGlobale.insertDate | date:'dd/MM/yyyy'}}</td>                             
+                        <!-- <td>{{factureGlobale.typeBeneficiaire?.libelle}} </td>   -->
+                        <td>{{factureGlobale.numero}}</td>   
+                        <td>{{factureGlobale.dateDebut | date:'dd/MM/yyyy'}} - {{factureGlobale.dateFin | date:'dd/MM/yyyy'}}</td>
+                        <!-- <td>{{factureGlobale.nbrFacturesIndiv?.toLocaleString('fr-FR')}} </td>   
+                        <td class="text-right">{{factureGlobale.nbrPatient?.toLocaleString('fr-FR')}} </td>    -->
+                        <!-- <td>{{factureGlobale.montant|currency:"XOF":"symbol"}}</td>   -->
+                        <td >{{factureGlobale.montant?.toLocaleString('fr-FR')}}</td>
+                        <!-- <td>{{factureGlobale.tiersPayant|currency:"XOF":"symbol"}}</td>   -->
+                        <!-- <td class="text-right">{{factureGlobale.tiersPayant?.toLocaleString('fr-FR')}}</td> -->
+                        <!-- <td>{{factureGlobale.ticketModerateur|currency:"XOF":"symbol"}}</td>    -->
+                        <!-- <td class="text-right">{{factureGlobale.ticketModerateur?.toLocaleString('fr-FR')}}</td> -->
+                        <td>
+                            <div *ngIf="factureGlobale.etat === 'GENERE' ; ">
+                                <span class="badge badge-warning">{{factureGlobale.etat}}
+                                </span>
+                            </div>
+                                
+                            <div *ngIf="factureGlobale.etat === 'ENVOYEAUSR'">
+                                <span class="badge badge-info">Envoyé au SR </span>
+                            </div>
+
+                            <div *ngIf="factureGlobale.etat === 'ENVOYE'">
+                                <span class="badge badge-info">Envoyé </span>
+                            </div>
+
+                        
+                            <div *ngIf="factureGlobale.etat === 'RECEPTIONNE' ; ">
+                                <span class="badge badge-secondary">{{factureGlobale.etat}}
+                                </span>
+                            </div>
+
+                            <div *ngIf="factureGlobale.etat === 'ACCEPTE' ; ">
+                                <span class="badge badge-primary">{{factureGlobale.etat}}
+                                </span>
+                            </div>
+
+                            <div *ngIf="factureGlobale.etat === 'REGLE' ; ">
+                                <span class="badge badge-success">{{factureGlobale.etat}}
+                                </span>
+                            </div>
+
+                            <div *ngIf="factureGlobale.etat === 'REJETE' ; ">
+                                <span class="badge badge-danger">{{factureGlobale.etat}}
+                                </span>
+                            </div>
+                        </td>   
+                        <td class="text-right">
+                            <div class="btn-group flex-btn-group-container">
+                                <button type="submit"
+                                        [routerLink]="['/facture-globale', factureGlobale.id, 'view' ]"
+                                        class="btn btn-outline-info btn-sm">
+                                    <fa-icon [icon]="'eye'"></fa-icon>
+                                    <span class="d-none d-md-inline">Détails</span>
+                                </button>
+                                <button type="submit"
+                                *ngIf="
+                                factureGlobale.assureur.structure?.libelle === 'CMU ASSUREUR CSU' && (factureGlobale.etat==='ENVOYEAUMCD'||factureGlobale.etat==='REJETE')
+                            "
+                                    (click)="sendFactureGlobale(factureGlobale)"
+                                  
+                                        class="btn btn-outline-primary btn-sm">
+                                    <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                                    <span class="d-none d-md-inline">Envoyer Au SR</span>
+                                </button>
+                                <!-- <button type="submit"
+                                        [routerLink]="['/', 'facture-globale', { outlets: { popup: factureGlobale.id + '/delete'} }]"
+                                        replaceUrl="true"
+                                        queryParamsHandling="merge"
+                                        [disabled]="factureGlobale.etat !== 'GENERE' "
+                                        class="btn btn-outline-danger btn-sm">
+                                    <fa-icon [icon]="'times'"></fa-icon>
+                                    <span class="d-none d-md-inline">Supprimer</span>
+                                </button> -->
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="factureGlobales && factureGlobales.length">
+            <div class="row justify-content-center">
+                <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+            </div>
+            <div class="row justify-content-center">
+                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

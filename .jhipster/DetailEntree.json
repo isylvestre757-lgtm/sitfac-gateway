@@ -1,0 +1,36 @@
+{
+    "name": "DetailEntree",
+    "fields": [
+        {
+            "fieldName": "numeroEntree",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "reference",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "etat",
+            "fieldType": "String"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "entree",
+            "otherEntityRelationshipName": "detailEntree",
+            "relationshipName": "entree",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190606163043",
+    "entityTableName": "detail_entree",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

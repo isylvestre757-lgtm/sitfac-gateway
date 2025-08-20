@@ -1,0 +1,100 @@
+<div class="row justify-content-center">
+    <div class="col-10">
+      <h2>
+        <span
+          >Tarification des prestations pour la structures<span
+            >[<b>{{ libelleStructure }}</b
+            >]</span
+          >
+        </span>
+      </h2>
+      <hr />
+      <div class="float-right">
+        <button type="submit" (click)="retour()" class="btn btn-info">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+        </button>
+        <button
+        type="button"
+        id="save-entity"
+        (click)="save()"
+        data-cy="entityCreateSaveButton"
+        class="btn btn-primary"
+      >
+        <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+      </button>
+      <!--   <button type="submit" (click)="previousState()" class="btn btn-info">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+        </button>
+         <button type="button" id="save-entity" [disabled]="rtpcForm.form.invalid || isSaving" class="btn btn-primary" (click)="save()">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>  -->
+      </div>
+  
+      <br />
+      <br />
+      <jhi-alert></jhi-alert>
+      <div>
+        <div class="table-responsive" *ngIf="filteredPrestas.infosTarifPrestaStructure">
+          <table class="table table-striped">
+            <tr align="center">
+              <td colspan="100%">
+                <input
+                  class="col-md-12 w-100"
+                  [(ngModel)]="libelle"
+                  type="text"
+                  (ngModelChange)="onPrestationChange(libelle)"
+                  placeholder="Rechercher une prestation"
+                />
+              </td>
+            </tr> 
+            
+            <tbody>
+              
+              <tr *ngFor="let tarifPresta of filteredPrestas.infosTarifPrestaStructure ">
+                <td><input type="checkbox" [(ngModel)]="tarifPresta.isChecked" (change)="add($event, tarifPresta)" /></td>
+                <td>{{ tarifPresta.code }}</td>
+                <td>{{ tarifPresta.libelle }}</td>
+                <td>
+                  <input
+                    type="number"
+                    step="1.00"
+                    min="0"
+                    name="montant"
+                    id="field_montant"
+                    [(ngModel)]="tarifPresta.montant"
+                    [disabled]="isSaving || !tarifPresta?.isChecked"
+                    [attr.required]="tarifPresta.isChecked ? true : null"
+                  />
+                </td>
+               
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="filteredPrestas.infosTarifPrestaStructure && filteredPrestas.infosTarifPrestaStructure.length">
+          <div class="row justify-content-center">
+              <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+              <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+          </div>
+      </div>
+      </div>
+  
+      <div class="float-right">
+        <button type="submit" (click)="retour()" class="btn btn-info">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+        </button>
+        <button
+          type="button"
+          id="save-entity"
+          (click)="save()"
+          data-cy="entityCreateSaveButton"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,211 @@
+<div class="row justify-content-center">
+        <div class="col-8">
+            <div *ngIf="personne">
+                <h2><span>Ajout compte utilisateur pour </span> {{personne.prenom|capitalize}} {{personne.nom}}</h2>
+                <hr><br/>
+                <dl class="row-md jh-entity-details">
+                    <table style="border-bottom :1px dashed grey; width:100%; margin-bottom:20px;">
+                            <tr> 
+                                <td>
+                                    <dt><span>Numéro Pièce</span></dt>
+                                    <dd>
+                                        <span>{{personne.cin}}</span>
+                                    </dd>
+                                </td>
+                                <td>
+                                    <dt><span>Prénom</span></dt>
+                                    <dd>
+                                        <span>{{personne.prenom}}</span>
+                                    </dd>
+                                </td>
+                                <td>
+                                    <dt><span>Nom</span></dt>
+                                    <dd>
+                                        <span>{{personne.nom}}</span>
+                                    </dd>
+                                </td>
+                                <td>
+                                    <dt><span>Lieu Naissance</span></dt>
+                                    <dd>
+                                        <span>{{personne.lieuNaissance}}</span>
+                                    </dd>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <dt><span>Téléphone</span></dt>
+                                    <dd>
+                                        <span>{{personne.telephone}}</span>
+                                    </dd>
+                                </td>
+                                
+                                <td>
+                                    <dt><span>Matricule</span></dt>
+                                    <dd>
+                                        <span>{{personne.matricule}}</span>
+                                    </dd>
+                                </td>
+                                <td>
+                                    <dt><span>Fonction</span></dt>
+                                    <dd>
+                                        <span>{{personne.fonction}}</span>
+                                    </dd>
+                                </td>
+                                <td>
+                                    <dt><span>Sexe</span></dt>
+                                    <dd>
+                                        <span>{{personne.sexe}}</span>
+                                    </dd>
+                                </td> 
+                                    
+                            </tr>
+                    </table>
+                    
+                </dl>
+                <br/>
+                <div *ngIf="nb_comptes > 0; else noCompte">
+                    <h5><span>Informations compte </span><span style="font-size: 12px; color: darkred;  ">[Cette personne dispose déjà de 0{{nb_comptes}} compte utilisateur.]</span></h5>
+                </div>
+                <ng-template #noCompte>
+                    <h5><span>Informations compte </span><span style="font-size: 12px; color: darkred;  ">[Cette personne ne dispose d'aucun autre compte.]</span></h5>
+                </ng-template>
+                
+                <jhi-alert></jhi-alert>
+                
+                <br/>
+                <div class="row justify-content-center">
+                    <div class="col-5">
+                        <!-- Gauche -->
+
+                        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+                                <jhi-alert-error></jhi-alert-error>
+                                <table style="width:80%; margin-bottom:20px;">
+                                        <tr> 
+                                            <td>
+                                                <div class="form-group">
+                                                    <label class="form-control-label" for="field_login">Login</label>
+                                                    <input type="text" class="form-control" name="login" id="field_login" [(ngModel)]="v_login" required 
+                                                         minlength="3" maxlength="20" pattern="^[_.@A-Za-z0-9-]*$"/>
+            
+                                                    <div [hidden]="!(editForm.controls.login?.dirty && editForm.controls.login?.invalid)">
+                                                        <small class="form-text text-danger"
+                                                        [hidden]="!editForm.controls.login?.errors?.required">
+                                                            Ce champ est obligatoire.
+                                                        </small>
+                                                        <small class="form-text text-danger"
+                                                        [hidden]="!editForm.controls.login?.errors?.minlength">
+                                                            Ce champ doit contenir au moins 3 caractères.
+                                                        </small>
+                                
+                                                        <small class="form-text text-danger"
+                                                        [hidden]="!editForm.controls.login?.errors?.pattern">
+                                                            Ce champ ne peut contenir que des lettres et des chiffres.
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr> 
+                                            <td>
+                                                <div class="form-group">
+                                                    <!-- Email -->
+                                                    <label class="form-control-label" for="field_email">Email</label>
+                                                    <input type="text" class="form-control" name="email" id="field_email"
+                                                        [(ngModel)]="v_email" required pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"/>
+            
+                                                    <div [hidden]="!(editForm.controls.email?.dirty && editForm.controls.email?.invalid)">       
+                                                        <small class="form-text text-danger"
+                                                        [hidden]="!editForm.controls.email?.errors?.pattern">
+                                                            Le format du e-mail est incorrect.
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <label class="form-control-label" for="field_role">Role</label>
+                                                    <select class="form-control" id="field_role" name="role" [(ngModel)]="role"  required>
+                                                        <option [ngValue]="null"></option>
+                                                        <option [ngValue]="roleOption.id === role?.id ? role : roleOption" *ngFor="let roleOption of roles; trackBy: trackRoleById">{{roleOption.libelle}}</option>
+                                                    </select>
+                                                    <div [hidden]="!(editForm.controls.role?.dirty && editForm.controls.role?.invalid)">
+                                                        <small class="form-text text-danger"
+                                                        [hidden]="!editForm.controls.role?.errors?.required">
+                                                        Champ obligatoire.
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr><br/>
+                                        <tr>
+                                            <td>
+                                                <button type="submit"
+                                                        (click)="previousState()"
+                                                        class="btn btn-info">
+                                                    <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+                                                </button>
+                                
+                                                <button type="submit" 
+                                                        id="save-entity" [disabled]="editForm.form.invalid || isSaving" 
+                                                        class="btn btn-primary">
+                                                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                                                </button>
+                                                
+                                            </td>
+                                        </tr>
+                                        
+                                </table>
+                
+                                
+                            </form>
+
+                    </div>
+                    <div class="col-7">
+                        <!-- Droite -->
+
+                        <div class="table-responsive" *ngIf="comptes">
+                            <table class="table table-striped" >
+                                <thead>
+                                        <tr>
+                                            <td colspan="4" align="center">Liste des comptes</td>
+                                        </tr>
+                                    <tr>
+                                        <th><span>Login</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                                        <th><span>Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let compte of comptes ;trackBy: trackUserById">
+                                        <td>
+                                            <a routerLink="/admin/user-management/{{compte.login}}/edit" routerLinkActive="active" >
+                                                <fa-icon icon="eye"></fa-icon>
+                                                <span>{{compte.login}}</span>
+                                            </a>
+                                            
+                                        </td>
+                                        <td>
+                                            <span>{{compte.email}}</span>
+                                        </td>
+                                        <td>
+                                            <jhi-boolean
+                                                [value]="compte.activated"
+                                                textTrue="Activé"
+                                                textFalse="Désactivé">
+                                            </jhi-boolean>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                
+                    
+            </div>
+        </div>
+    </div>
+    

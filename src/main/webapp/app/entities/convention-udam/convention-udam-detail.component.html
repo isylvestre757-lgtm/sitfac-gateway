@@ -1,0 +1,56 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="convention">
+            <h2><span>Convention : </span> {{convention.denomination}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+        <div class="gauche">
+            <dl class="row-md jh-entity-details">
+                <dt><span>Date Création</span></dt>
+                <dd>
+                    <span>{{convention.dateCreation| date:'dd/MM/yyyy'}}</span>
+                </dd>
+                <dt><span>Etat</span></dt>
+                <dd>
+                     
+                   <div *ngIf="convention.etat; else elseBlock">
+                        <span class="badge badge-success">ACTIVE </span>
+                   </div>
+                   <ng-template #elseBlock><span class="badge badge-secondary">INACTIVE </span></ng-template>
+                </dd>
+                
+                <dt><span>Début Période</span></dt>
+                <dd>
+                    <span>{{convention.dateDebutPeriode| date:'dd/MM/yyyy'}}</span>
+                </dd>
+                <dt><span>Fin Période</span></dt>
+                <dd>
+                    <span>{{convention.dateFinPeriode| date:'dd/MM/yyyy'}}</span>
+                </dd>
+               
+            </dl>
+        </div>
+
+        <div class="droite">   
+                <dt><span>Liste des Services</span></dt>
+                    <hr>
+                    <ul class="hauteur">
+        
+                        <ng-container *ngFor="let serviceOffert of  serviceOfferts" >
+                            <li>{{serviceOffert.libelle}}</li>
+                        </ng-container>
+                    </ul>
+                    
+            </div>
+
+        <hr class="separation">
+        <div class="centre">
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+        </div>
+        </div>
+    </div>
+</div>

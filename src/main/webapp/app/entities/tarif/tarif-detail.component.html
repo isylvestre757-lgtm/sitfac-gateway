@@ -1,0 +1,75 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="tarif">
+            <h2><span>Tarif</span> {{tarif.prestation?.libelle}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Tarif Min</span></dt>
+                <dd>
+                    <span>{{tarif.prestation?.libelle}}</span>
+                </dd>
+                <dt><span>Tarif Min</span></dt>
+                <dd>
+                    <span>{{tarif.tarifMin}}</span>
+                </dd>
+                <dt><span>Tarif Max</span></dt>
+                <dd>
+                    <span>{{tarif.tarifMax}}</span>
+                </dd>
+                <dt><span>Est Fixe</span></dt>
+                <dd>
+                    <div *ngIf="tarif.estFixe">
+                            <span class="badge badge-success">OUI</span>
+                    </div>
+                    <div *ngIf="!tarif.estFixe">
+                            <span class="badge badge-danger">NON</span>
+                    </div>
+                </dd>
+                <dt><span>Est Unitaire</span></dt>
+                <dd>
+                    <div *ngIf="tarif.estUnitaire">
+                        <span class="badge badge-success">OUI</span>
+                    </div>
+                    <div *ngIf="!tarif.estUnitaire">
+                        <span class="badge badge-danger">NON</span>
+                    </div>
+                </dd>
+                <!-- <dt><span>User Insert Id</span></dt>
+                <dd>
+                    <span>{{tarif.userInsertId}}</span>
+                </dd>
+                <dt><span>User Update Id</span></dt>
+                <dd>
+                    <span>{{tarif.userUpdateId}}</span>
+                </dd>
+                <dt><span>Date Insert</span></dt>
+                <dd>
+                    <span>{{tarif.dateInsert}}</span>
+                </dd>
+                <dt><span>Date Laste Update</span></dt>
+                <dd>
+                    <span>{{tarif.dateLasteUpdate}}</span>
+                </dd>
+                <dt><span>Prestataire</span></dt>
+                <dd>
+                    <div *ngIf="tarif.prestataire">
+                        <a [routerLink]="['/prestataire', tarif.prestataire?.id, 'view']">{{tarif.prestataire?.id}}</a>
+                    </div>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/tarif', tarif.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

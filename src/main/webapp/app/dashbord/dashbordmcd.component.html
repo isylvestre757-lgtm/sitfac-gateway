@@ -1,0 +1,293 @@
+<div>
+    <h2 id="page-heading">
+        <span>Tableau de bord</span>
+        <!-- <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-entree" [routerLink]="['/entree/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Ajouter une nouvelle Entrée
+            </span>
+        </button> -->
+    </h2>
+    <br /><br />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-block">
+                    <div class="row justify-content-center">
+                        <div class="col-10">
+                            <br />
+                            <div class="row mb-2">
+                                <div class="col mb-1 row">
+                                  <label class="col-sm-6 col-form-label" for="field_mois">Mois</label>
+                                  <div class="col-sm-6">
+                                    <input 
+                                        type="text"
+                                        id="dp"
+                                        placeholder="MM/AAAA" 
+                                        ngbDatepicker
+                                        name="dp"
+                                        [(ngModel)]="mois"
+                                        #d="ngbDatepicker"
+                                        (click)="d.toggle()"
+                                        class="form-control"
+                                        />
+                                  </div>
+                                </div>
+                                <div class="col mb-1 row">
+                                    <label class="col-sm-6 col-form-label" for="field_tranche_age">Tranche d'âge</label>
+                                    <div class="col-sm-6">
+                                      <select class="form-control" name="tranche_age" id="field_tranche_age"  [(ngModel)]="trancheAge">
+                                          <option [ngValue]="null"></option>
+                                          <option value="1">0-4</option>
+                                          <option value="2">5-9</option>
+                                          <option value="3">10-14</option>
+                                          <option value="4">15-19</option>
+                                          <option value="5">20-24</option>
+                                          <option value="6">25-29</option>
+                                          <option value="7">30-34</option>
+                                          <option value="8">35-39</option>
+                                          <option value="9">40-44</option>
+                                          <option value="10">45-49</option>
+                                          <option value="11">50-54</option>
+                                          <option value="12">55-59</option>
+                                          <option value="13">60-64</option>
+                                          <option value="14">65-69</option>
+                                          <option value="15">70-74</option>
+                                          <option value="16">75-79</option>
+                                          <option value="17">80-84</option>
+                                          <option value="18">85-89</option>
+                                          <option value="19">90-94</option>
+                                          <option value="20">95+</option>
+                                        </select>
+                                    </div>
+                                  </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col mb-1 row">
+                                    <label class="col-sm-6 col-form-label" for="field_typeBeneficiaire">Type bénéficiaire</label>
+                                    <div class="col-sm-6">
+                                      <select  class="form-control" id="field_typeBeneficiaire" name="typeBeneficiaire" [(ngModel)]="typeBeneficiaire" >
+                                        <option [ngValue]="null"></option>
+                                          <option [ngValue]="typeBeneficiaireOption" *ngFor="let typeBeneficiaireOption of typeBeneficiaires;">{{typeBeneficiaireOption.libelle | uppercase}}</option>         
+                                      </select>
+                                    </div>
+                                  </div>
+
+                                  <div class="col mb-1 row">
+                                    <label class="col-sm-6 col-form-label" ></label>
+                                    <div class="col-sm-6" >
+                                        <!-- <button type="button" class="btn btn-danger btn-sm" (click)="effacerRecherche()">
+                                            <fa-icon icon="search"></fa-icon>
+                                            <span class="d-none d-md-inline">Effacer</span>
+                                          </button> -->
+                                        <button type="submit" class="btn btn-info btn-md " (click)="recherche()">
+                                            <fa-icon [icon]="'sync'"></fa-icon>
+                                            <span>Rechercher</span>
+                                        </button>
+                                    </div>
+                                
+                                    
+                                </div>
+                            </div>
+                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Factures</strong>
+                </div>
+                <div class="card-block p-3">
+                    <div class="row p-3">
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3">
+                            <div class="card border-info mx-sm-1 p-3">
+                                <div class="card border-info shadow text-center text-info p-3 my-card"><span
+                                        class="fa fa-users" aria-hidden="true"></span></div>
+                                <div class="text-info text-center mt-3">
+                                    <h6>Nombre de factures globales</h6>
+                                </div>
+                                <div class="text-info text-center mt-1">
+                                    <h1>{{infosDashboard?.nbreFacture}}</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-success mx-sm-1 p-3">
+                                <div class="card border-success shadow text-center text-success p-3 my-card"><span
+                                        class="fa fa-building" aria-hidden="true"></span></div>
+                                <div class="text-success text-center mt-3">
+                                    <h6>Montant Total des Factures</h6>
+                                </div>
+                                <div class="text-success text-center mt-2"><h1>{{infosDashboard?.montantTotal?.toLocaleString('fr-FR')}}</h1></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-warning mx-sm-1 p-3">
+                                <div class="card border-warning shadow text-center text-warning p-3 my-card"><span
+                                        class="fa fa-inbox" aria-hidden="true"></span></div>
+                                <div class="text-warning text-center mt-3">
+                                    <h6>Montant Moyen des Factures</h6>
+                                </div>
+                                <div class="text-warning text-center mt-2"><h1>{{infosDashboard?.montantMoyen?.toLocaleString('fr-FR')}}</h1></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Patient</strong>
+                </div>
+                <div class="card-block  p-3">
+                    <div class="row p-3">
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-info mx-sm-1 p-3">
+                                <div class="card border-info shadow text-center text-info p-3 my-card"><span
+                                        class="fa fa-users" aria-hidden="true"></span></div>
+                                <div class="text-info text-center mt-3">
+                                    <h6>Nombre de patient au total</h6>
+                                </div>
+                                <div class="text-info text-center mt-1">
+                                    <h1>{{infosDashboard?.nbrePatient?.toLocaleString('fr-FR')}}</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-success mx-sm-1 p-3">
+                                <div class="card border-success shadow text-center text-success p-3 my-card"><span
+                                        class="fa fa-building" aria-hidden="true"></span></div>
+                                <div class="text-success text-center mt-3">
+                                    <h6>Nombre moyen de patient</h6>
+                                </div>
+                                <!-- <div class="text-success text-center mt-2"><h1>{{totalPrestataires}}</h1></div> -->
+                                <div class="text-info text-center mt-1">
+                                    <h1>{{infosDashboard?.nbreMoyenPatient?.toLocaleString('fr-FR')}}</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-warning mx-sm-1 p-3">
+                                <div class="card border-warning shadow text-center text-warning p-3 my-card"><span
+                                        class="fa fa-inbox" aria-hidden="true"></span></div>
+                                <div class="text-warning text-center mt-3">
+                                    <h6>Moyenne facture par patient</h6>
+                                </div>
+                                <!-- <div class="text-warning text-center mt-2"><h1>{{moyenFacturePatien?.toLocaleString('fr-FR')}}</h1></div> -->
+                                <div class="text-info text-center mt-1">
+                                    <h1>{{infosDashboard?.moyenneFactureParPatient}}</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Finance</strong>
+                </div>
+                <div class="card-block  p-3">
+                    <div class="row p-3">
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-info mx-sm-1 p-3">
+                                <div class="card border-info shadow text-center text-info p-3 my-card"><span
+                                        class="fa fa-users" aria-hidden="true"></span></div>
+                                <div class="text-info text-center mt-3">
+                                    <h6>Factures envoyées</h6>
+                                </div>
+                                <div class="text-info text-center mt-1">
+                                    <h1>{{infosDashboard?.nbreFactureEnvoyee}}</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-success mx-sm-1 p-3">
+                                <div class="card border-success shadow text-center text-success p-3 my-card"><span
+                                        class="fa fa-building" aria-hidden="true"></span></div>
+                                <div class="text-success text-center mt-3">
+                                    <h6>Factures en traitement</h6>
+                                </div>
+                                <div class="text-success text-center mt-2"><h1>{{infosDashboard?.nbreFactureEnTraitement}}</h1></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12 p-sm-3 ">
+                            <div class="card border-warning mx-sm-1 p-3">
+                                <div class="card border-warning shadow text-center text-warning p-3 my-card"><span
+                                        class="fa fa-inbox" aria-hidden="true"></span></div>
+                                <div class="text-warning text-center mt-3">
+                                    <h6>Factures réglées</h6>
+                                </div>
+                                <div class="text-warning text-center mt-2"><h1>{{infosDashboard?.nbreFactureReglee}}</h1></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-3">
+        <!-- Droite -->
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <td colspan="12" align="center">
+                            <h5>Liste des dernières prestations</h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th><span>Date prestation</span></th>
+                        <th><span>N° Facture individuelle</span></th>
+                        <th><span>Patient</span></th>
+                        <th><span>Assureur</span> </th>
+                        <th><span>Tier payant</span> </th>
+                        <th><span>Ticket modérateur</span> </th>
+                        <th><span>Montant total</span> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let infoDashboard of infosDashboard.lastFactures">
+                        <td>
+                            {{infoDashboard?.datePrestation | date:'dd/MM/yyyy'}}
+                        </td>
+                        <td>
+                            <span>{{infoDashboard?.numero}}</span>
+
+                        </td>
+                        <td>
+                            <span>{{infoDashboard?.prenom}} {{infoDashboard?.nom}}</span>
+                        </td>
+                        <td>
+                            <span>{{infoDashboard.assureur}}</span>
+                        </td>
+                        <td class="text-right">
+                            <span>{{infoDashboard.tiersPayant?.toLocaleString('fr-FR')}}</span>
+                        </td>
+                        <td class="text-right">
+                            <span>{{infoDashboard.ticketModerateur?.toLocaleString('fr-FR')}}</span>
+                        </td>
+                        <td class="text-right">
+                            {{infoDashboard.montant?.toLocaleString('fr-FR')}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+{
+    "name": "FactureIndivSortie",
+    "fields": [
+        {
+            "fieldName": "factureIndivId",
+            "fieldType": "Long"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "sortie",
+            "otherEntityRelationshipName": "factureIndivSortie",
+            "relationshipName": "sortie",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190606163044",
+    "entityTableName": "facture_indiv_sortie",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

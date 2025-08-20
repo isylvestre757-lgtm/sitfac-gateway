@@ -1,0 +1,124 @@
+
+entity NatureFacture{
+    code String required,
+    libelle String required
+} 
+
+entity DetailFactureIndiv{
+  accompagnantNom String ,
+  accompagnantPrenom String ,
+  accompagnantCni String ,
+  accompagnantRelation String ,
+  accompagnantTel String 
+}
+
+entity DetailFactureGlobal{
+  
+}
+
+entity DetailFactureIndivPresta{
+   prestationConventionId Long,
+   montant Double
+}
+
+entity Ordonnance {
+  personnePhysiqueId Long,
+  numero Long,
+  etat String ,
+  dateDelivrance LocalDate  
+}
+
+entity DetailOrdonnance {}
+
+entity DetailOrdonnanceMedic{
+   medicamentConventionId Long,
+   montant Double
+}
+
+entity FactureIndividuel{
+    code String required,
+	numero String required,	 
+	insertDate LocalDate,
+	updateDate LocalDate,
+	insertUserId Long,
+	updateUserId Long,
+	version Long,
+    etat String,   
+    modeIdentification String,
+    typePiece String,
+    nimeroPiece String,
+    dateEmission LocalDate,
+    dateReception LocalDate,
+    montant Double,
+    personnePhysiqueId Long,
+    prestataireId Long,
+    pointPrestationId Long,
+    assureurId Long,    
+    serviceId Long 
+}
+ 
+entity FactureGlobale{
+    code String required,
+	numero String required,	 
+	insertDate LocalDate,
+	updateDate LocalDate,
+	insertUserId Long,
+	updateUserId Long,
+	version Long,
+    etat String,
+    dateEmission LocalDate,
+    dateReception LocalDate,
+    montant Double,
+    dateDebut LocalDate,
+    dateFin LocalDate,
+    prestataireId Long,
+    assureurId Long
+}
+ 
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    DetailOrdonnance{ordonnance} to Ordonnance,
+    DetailOrdonnance{factureIndividuel} to FactureIndividuel
+}
+
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    DetailOrdonnanceMedic{ordonnance} to Ordonnance    
+}
+
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    DetailFactureIndivPresta{factureIndividuel} to FactureIndividuel    
+}
+
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    DetailFactureGlobal{factureIndividuel} to FactureIndividuel ,   
+    DetailFactureGlobal{factureGlobale} to FactureGlobale    
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    FactureIndividuel{detailFactureIndiv} to DetailFactureIndiv    
+}
+
+skipServer * 
+paginate * with pagination
+
+
+
+

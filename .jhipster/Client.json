@@ -1,0 +1,78 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "typeClient",
+            "otherEntityName": "typeClient",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "nom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "prenom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "telephone",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "email",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "adresse",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "profession",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "personnePhysiqueId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "prestataireId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "typeBeneficiaireId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "userIdInsert",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "dateInsert",
+            "fieldType": "Instant"
+        },
+        {
+            "fieldName": "userIdUpdate",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "lastDateUpdate",
+            "fieldType": "Instant"
+        },
+        {
+            "fieldName": "numero",
+            "fieldType": "String"
+        }
+    ],
+    "changelogDate": "20191216113230",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "client",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

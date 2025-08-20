@@ -1,0 +1,51 @@
+{
+    "name": "Sortie",
+    "fields": [
+        {
+            "fieldName": "dateSortie",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "userInsert",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "referenceProduit",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "motifSortie",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "structureId",
+            "fieldType": "Long"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "produit",
+            "otherEntityRelationshipName": "sortie",
+            "relationshipName": "produit",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "detailEntree",
+            "otherEntityRelationshipName": "sortie",
+            "relationshipName": "detailEntree",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190606163042",
+    "entityTableName": "sortie",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

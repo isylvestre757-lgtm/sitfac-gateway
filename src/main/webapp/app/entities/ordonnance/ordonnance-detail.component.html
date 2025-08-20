@@ -1,0 +1,183 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="ordonnanceDetails">
+            <h2><span>Ordonnance</span> {{ordonnanceDetails.ordonnance.numero}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+        <div class="row">
+            <div class="col-md-6 ">
+                <div class="card cadre-details">
+                    
+                    <div class="card-header">
+                      <strong>Informations: </strong> Générales
+                    </div>
+                    <div class="card-block">
+                        <div class="row justify-content-center">
+                            <div class="col-8">
+                                    <dl class="row-md jh-entity-details">
+                                            <dt><span>Nom Assuré</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.infosAssure.nom}}</span>
+                                            </dd>
+                                            <dt><span>Prénom Assuré</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.infosAssure.prenom}}</span>
+                                            </dd>
+                                            <dt><span>Code Assuré</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.infosAssure.codeAssure}}</span>
+                                            </dd>
+                                            <dt><span>INA</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.infosAssure.ina}}</span>
+                                            </dd>
+                                            <dt><span>Numéro</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.ordonnance.numero}}</span>
+                                            </dd>
+                                            <dt><span>Etat</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.ordonnance.etat}}</span>
+                                            </dd>
+                                            <dt><span>Date Délivrance</span></dt>
+                                            <dd>
+                                                <span>{{ordonnanceDetails.ordonnance.dateDelivrance | date : 'dd/MM/yyyy'}}</span>
+                                            </dd>
+                                        </dl>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 " *ngIf="ordonnanceDetails.ordonnance.natureOrdonnance === 'MEDICAMENT'">
+                    <div class="card cadre-details">
+                        
+                        <div class="card-header">
+                          <strong>Informations: </strong> Médicaments
+                        </div>
+                        <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-10">
+                                        <div class="table-responsive" *ngIf="ordonnanceDetails.medicaments">
+                                                <table class="table">
+                                                    <thead>
+                                                    <tr>
+                                                    <th ><span>Libellé</span></th>
+                                                    <th ><span>Qté prescrite</span></th>
+                                                    <th><span>Qté fournie</span></th>
+                                                    <th></th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr *ngFor="let medD of ordonnanceDetails.medicaments">
+                                                        <td>{{medD.medicament?.nomCommercial}}</td>
+                                                        <td style="text-align: center;">{{medD.quantitePrescrite}}</td>
+                                                        <td style="text-align: center;">{{medD.quantiteFournie}}</td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 " *ngIf="ordonnanceDetails.ordonnance.natureOrdonnance === 'PRESTATION'">
+                    <div class="card cadre-details">
+                        
+                        <div class="card-header">
+                            <strong>Informations: </strong> Prestations
+                        </div>
+                        <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-10">
+                                        <div class="table-responsive" *ngIf="ordonnanceDetails.prestations">
+                                                <table class="table">
+                                                    <thead>
+                                                    <tr>
+                                                        <th ><span>Libellé</span></th>
+                                                        <th ><span>Qté prescrite</span></th>
+                                                        <th><span>Qté fournie</span></th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr *ngFor="let prestD of ordonnanceDetails.prestations">
+                                                        <td>{{prestD.prestation.libelle}}</td>
+                                                        <td style="text-align: center;">{{prestD.quantitePrescrite}}</td>
+                                                        <td style="text-align: center;">{{prestD.quantiteFournie}}</td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="col-md-12 " *ngIf="ordonnanceDetails.ordonnance.natureOrdonnance === 'MEDICAMENT' && ordonnanceDetails.ordonnance.etat != 'GENERE'">
+                    <div class="card">
+                        <div style="padding: 20px 10px;">
+                            <span style="color: gray; font-weight: bold;">Tableau de suivi du traitement de l'ordonnance </br></br></span>
+                            <div class="table-responsive" *ngIf="ordonnancesTraitement">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th><span>Date Traitement</span></th>
+                                        <th><span>Point de prestation</span></th>
+                                        <th><span>Médicament</span></th>
+                                        <th width="10%"><span>Quantité fournie</span></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr *ngFor="let ordTraitement of ordonnancesTraitement">
+                                        <td>{{ordTraitement.dateTraitement | date:'dd/MM/yyyy à HH:mm:ss'}}</td>
+                                        <td>{{ordTraitement.prestataire.structure.libelle}}</td>
+                                        <td>{{ordTraitement.prestationMedicament}}</td>
+                                        <td>{{ordTraitement.quantiteFournie}}</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 " *ngIf="ordonnanceDetails.ordonnance.natureOrdonnance === 'PRESTATION' && ordonnanceDetails.ordonnance.etat != 'GENERE'">
+                    <div class="card">
+                        <div style="padding: 20px 10px;">
+                            <span style="color: gray; font-weight: bold; text-align: center;">Tableau de suivi du traitement de l'ordonnance </br></br></span>
+                            <div class="table-responsive" *ngIf="ordonnanceDetails">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th ><span>Date Traitement</span></th>
+                                        <th ><span>Point de prestation</span></th>
+                                        <th><span>Prestation</span></th>
+                                        <th width="10%"><span>Quantité fournie</span></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr *ngFor="let ordTraitement of ordonnancesTraitement">
+                                        <td>{{ordTraitement.dateTraitement | date:'dd/MM/yyyy à HH:mm:ss'}}</td>
+                                        <td>{{ordTraitement.prestataire.structure.libelle}}</td>
+                                        <td>{{ordTraitement.prestationMedicament}}</td>
+                                        <td>{{ordTraitement.quantiteFournie}}</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        
+            
+        </br>
+            <button type="button"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+        </div>
+    </div>
+</div>

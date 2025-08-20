@@ -1,0 +1,51 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-detail-ordonnance-medic-heading">Create or edit a Detail Ordonnance Medic</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!detailOrdonnanceMedic.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="detailOrdonnanceMedic.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_medicamentId">Medicament Id</label>
+                    <input type="number" class="form-control" name="medicamentId" id="field_medicamentId"
+                        [(ngModel)]="detailOrdonnanceMedic.medicamentId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_montant">Montant</label>
+                    <input type="number" class="form-control" name="montant" id="field_montant"
+                        [(ngModel)]="detailOrdonnanceMedic.montant" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_quantitePrescrite">Quantite Prescrite</label>
+                    <input type="number" class="form-control" name="quantitePrescrite" id="field_quantitePrescrite"
+                        [(ngModel)]="detailOrdonnanceMedic.quantitePrescrite" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_quantiteFournie">Quantite Fournie</label>
+                    <input type="number" class="form-control" name="quantiteFournie" id="field_quantiteFournie"
+                        [(ngModel)]="detailOrdonnanceMedic.quantiteFournie" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_ordonnance">Ordonnance</label>
+                    <select class="form-control" id="field_ordonnance" name="ordonnance" [(ngModel)]="detailOrdonnanceMedic.ordonnance" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="ordonnanceOption.id === detailOrdonnanceMedic.ordonnance?.id ? detailOrdonnanceMedic.ordonnance : ordonnanceOption" *ngFor="let ordonnanceOption of ordonnances; trackBy: trackOrdonnanceById">{{ordonnanceOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

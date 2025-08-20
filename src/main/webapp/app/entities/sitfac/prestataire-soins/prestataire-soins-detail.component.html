@@ -1,0 +1,71 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="prestataireSoins">
+            <h2><span>Prestataire Soins</span></h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Nom</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.nom}}</span>
+                </dd>
+                <dt><span>Prénom</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.prenom}}</span>
+                </dd>
+                <dt><span>Sexe</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.sexe}}</span>
+                </dd>
+                <dt><span>Adresse</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.adresse}}</span>
+                </dd>
+                <dt><span>Téléphone</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.telephone}}</span>
+                </dd>
+                <dt><span>Date Naissance</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.dateNaissance}}</span>
+                </dd>
+                <dt><span>Email</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.email}}</span>
+                </dd>
+                <dt><span>Type Pièce</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.typePiece}}</span>
+                </dd>
+                <dt><span>Pièce</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.piece}}</span>
+                </dd>
+                <dt><span>Etat</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.etat}}</span>
+                </dd>
+                <dt><span>Date Création</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.dateCreation}}</span>
+                </dd>
+                <dt><span>Spécialité</span></dt>
+                <dd>
+                    <span>{{prestataireSoins.specialite}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/prestataire-soins', prestataireSoins.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button>
+        </div>
+    </div>
+</div>

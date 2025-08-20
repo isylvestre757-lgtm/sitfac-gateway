@@ -1,0 +1,70 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-services-heading">Ajout Service</h2>
+            <div>
+                <jhi-alert></jhi-alert>
+                <!-- <div class="form-group" [hidden]="!services.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="services.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="services.code" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="services.libelle" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_etat">Etat</label>
+                    <select class="form-control" name="etat" [(ngModel)]="services.etat" id="field_etat" >
+                        <option value="ACTIF">Actif</option>
+                        <option value="DESACTIF">Désactif</option>
+                    </select>
+                </div>
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_date_creation">Date Creation</label>
+                    <div class="d-flex">
+                        <input id="field_date_creation" type="datetime-local" class="form-control" name="date_creation" [(ngModel)]="date_creation" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_id_user_insert">Id User Insert</label>
+                    <input type="number" class="form-control" name="id_user_insert" id="field_id_user_insert"
+                        [(ngModel)]="services.id_user_insert" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_date_last_update">Date Last Update</label>
+                    <div class="d-flex">
+                        <input id="field_date_last_update" type="datetime-local" class="form-control" name="date_last_update" [(ngModel)]="date_last_update" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_id_last_user_update">Id Last User Update</label>
+                    <input type="number" class="form-control" name="id_last_user_update" id="field_id_last_user_update"
+                        [(ngModel)]="services.id_last_user_update" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_structure_id">Structure Id</label>
+                    <input type="number" class="form-control" name="structure_id" id="field_structure_id"
+                        [(ngModel)]="services.structure_id" />
+                </div> -->
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

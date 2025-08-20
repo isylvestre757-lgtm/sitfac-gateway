@@ -1,0 +1,49 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="detailFactureIndivPresta">
+            <h2><span>Detail Facture Indiv Presta</span> {{detailFactureIndivPresta.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Montant</span></dt>
+                <dd>
+                    <span>{{detailFactureIndivPresta.montant}}</span>
+                </dd>
+                <dt><span>Quantite</span></dt>
+                <dd>
+                    <span>{{detailFactureIndivPresta.quantite}}</span>
+                </dd>
+                <dt><span>Mesure</span></dt>
+                <dd>
+                    <span>{{detailFactureIndivPresta.mesure}}</span>
+                </dd>
+                <dt><span>Taux Couverture</span></dt>
+                <dd>
+                    <span>{{detailFactureIndivPresta.tauxCouverture}}</span>
+                </dd>
+                <dt><span>Prestation Id</span></dt>
+                <dd>
+                    <span>{{detailFactureIndivPresta.prestationId}}</span>
+                </dd>
+                <dt><span>Facture Individuel</span></dt>
+                <dd>
+                    <div *ngIf="detailFactureIndivPresta.factureIndividuel">
+                        <a [routerLink]="['/facture-individuel', detailFactureIndivPresta.factureIndividuel?.id, 'view']">{{detailFactureIndivPresta.factureIndividuel?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/detail-facture-indiv-presta', detailFactureIndivPresta.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="detailFactureGlobal">
+            <h2><span>Detail Facture Global</span> {{detailFactureGlobal.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Facture Individuel</span></dt>
+                <dd>
+                    <div *ngIf="detailFactureGlobal.factureIndividuel">
+                        <a [routerLink]="['/facture-individuel', detailFactureGlobal.factureIndividuel?.id, 'view']">{{detailFactureGlobal.factureIndividuel?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Facture Globale</span></dt>
+                <dd>
+                    <div *ngIf="detailFactureGlobal.factureGlobale">
+                        <a [routerLink]="['/facture-globale', detailFactureGlobal.factureGlobale?.id, 'view']">{{detailFactureGlobal.factureGlobale?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/detail-facture-global', detailFactureGlobal.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

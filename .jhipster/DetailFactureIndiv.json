@@ -1,0 +1,36 @@
+{
+    "name": "DetailFactureIndiv",
+    "fields": [
+        {
+            "fieldName": "accompagnantNom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantPrenom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantCni",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantRelation",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantTel",
+            "fieldType": "String"
+        }
+    ],
+    "relationships": [],
+    "changelogDate": "20190522122703",
+    "entityTableName": "detail_facture_indiv",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

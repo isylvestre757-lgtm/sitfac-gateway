@@ -1,0 +1,63 @@
+<div class="modal-xl">
+    
+
+    <div class="modal-header">
+        <h4 class="modal-title" style="font-weight: bold;">Résultat de la recherche</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                (click)="clear()">&times;</button>
+    </div>
+
+    <!-- <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+        </div>
+    </div> -->
+
+    <div class="modal-body">
+        <!-- <jhi-alert-error></jhi-alert-error> -->
+        <p id="jhi-delete-factureIndividuel-heading" style="font-weight: bolder; font-size: 15px; color: brown; text-align: center;">
+            Liste des clients trouvés
+            <br>
+        </p>
+        <div class="table-responsive">
+            <table class="table table-striped" style="width: 100%;">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th ><span>Date insertion</span> </th>
+                    <th ><span>Prénom</span> </th>
+                    <th ><span>Nom</span> </th>
+                    <th ><span>Date de naissance</span> </th>
+                    <th ><span>Lieu de naissance</span> </th>
+                    <th ><span>Prénom du père</span> </th>
+                    <th ><span>Prénom de la mère</span> </th>
+                    <th ><span>Nom de la mère</span> </th>
+                    <th ><span>Type de piéce</span> </th>
+                    <th ><span>Numéro de piéce</span> </th>
+                    
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let c of clients" (click)="selectClient(c)">
+                    <td><input type="radio"></td>
+                    <td>{{c.dateInsert  | date:'dd/MM/yyyy hh:mm'}}</td>
+                    <td>{{c.prenom | uppercase}}</td>
+                    <td>{{c.nom  | uppercase}}</td>
+                    <td>{{c.dateNaissance}}</td>
+                    <td>{{c.lieuNaissance}}</td>
+                    <td>{{c.prenomPere}}</td>
+                    <td>{{c.prenomMere}}</td>
+                    <td>{{c.nomPere}}</td>
+                    <td>{{c.typePiece}}</td>
+                    <td>{{c.piece}}</td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    
+    </div>
+
+    <div class="modal-footer">
+        <span style="text-align: right;">Nombre d'enregistrements trouvés : 0{{clients.length}}</span>
+    </div>
+</div>

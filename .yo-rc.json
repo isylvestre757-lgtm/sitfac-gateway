@@ -1,0 +1,36 @@
+{
+    "generator-jhipster": {
+        "promptValues": {
+            "packageName": "sn.cmu.sitfacgateway",
+            "microservicePath": "../sitfac"
+        },
+        "jhipsterVersion": "5.8.1",
+        "applicationType": "gateway",
+        "baseName": "sitfacgateway",
+        "packageName": "sn.cmu.sitfacgateway",
+        "packageFolder": "sn/cmu/sitfacgateway",
+        "serverPort": "7070",
+        "authenticationType": "jwt",
+        "cacheProvider": "hazelcast",
+        "enableHibernateCache": false,
+        "websocket": false,
+        "databaseType": "sql",
+        "devDatabaseType": "mysql",
+        "prodDatabaseType": "mysql",
+        "searchEngine": false,
+        "messageBroker": false,
+        "serviceDiscoveryType": "eureka",
+        "buildTool": "maven",
+        "enableSwaggerCodegen": false,
+        "jwtSecretKey": "ZjU5MGE4MTU5NmNhNGIxNDg4Y2I1MmU4ODM0Mzg2MmFjZjFmYmUyNDI1N2I3MzA2YTA5ZTBlYmI0M2Y3M2JlNGYwNDRmZGRjMzkwNmY3ZWFlMTcwYjNmM2U2YWZlMTFhMDBmZmExOTRkOTU0ZmRjN2FjZTk3YzgyNDlmNjdiMDM=",
+        "clientFramework": "angularX",
+        "useSass": true,
+        "clientPackageManager": "npm",
+        "testFrameworks": [],
+        "jhiPrefix": "jhi",
+        "entitySuffix": "",
+        "dtoSuffix": "DTO",
+        "otherModules": [],
+        "enableTranslation": false
+    }
+}

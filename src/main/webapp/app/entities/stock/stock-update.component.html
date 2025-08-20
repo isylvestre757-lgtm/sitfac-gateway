@@ -1,0 +1,71 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-stock-heading">Create or edit a Stock</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!stock.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="stock.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateDerniereModif">Date Derniere Modif</label>
+                    <div class="input-group">
+                        <input id="field_dateDerniereModif" type="text" class="form-control" name="dateDerniereModif" ngbDatepicker  #dateDerniereModifDp="ngbDatepicker" [(ngModel)]="stock.dateDerniereModif"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateDerniereModifDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_quantite">Quantite</label>
+                    <input type="number" class="form-control" name="quantite" id="field_quantite"
+                        [(ngModel)]="stock.quantite" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateEnregistrement">Date Enregistrement</label>
+                    <div class="input-group">
+                        <input id="field_dateEnregistrement" type="text" class="form-control" name="dateEnregistrement" ngbDatepicker  #dateEnregistrementDp="ngbDatepicker" [(ngModel)]="stock.dateEnregistrement"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateEnregistrementDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userInsert">User Insert</label>
+                    <input type="number" class="form-control" name="userInsert" id="field_userInsert"
+                        [(ngModel)]="stock.userInsert" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userUpdate">User Update</label>
+                    <input type="number" class="form-control" name="userUpdate" id="field_userUpdate"
+                        [(ngModel)]="stock.userUpdate" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_structureId">Structure Id</label>
+                    <input type="number" class="form-control" name="structureId" id="field_structureId"
+                        [(ngModel)]="stock.structureId" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_produit">Produit</label>
+                    <select class="form-control" id="field_produit" name="produit" [(ngModel)]="stock.produit" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="produitOption.id === stock.produit?.id ? stock.produit : produitOption" *ngFor="let produitOption of produits; trackBy: trackProduitById">{{produitOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

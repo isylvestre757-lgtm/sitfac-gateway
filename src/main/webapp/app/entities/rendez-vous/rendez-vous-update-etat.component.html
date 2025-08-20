@@ -1,0 +1,43 @@
+<div>
+    <div class="modal-header">
+        <h4 class="modal-title">
+            <h2  id="jhi-update-etat-rendez-vous">[{{titre}}]</h2>
+        </h4>
+        <button aria-label="Close" data-dismiss="modal" class="close" type="button" (click)="close()"><span aria-hidden="true">x</span>
+        </button>
+    </div>
+    <div>
+        <jhi-alert></jhi-alert>
+    </div>
+    <div class=" justify-content-center">
+        <div >
+            
+            <form name="editForm" role="form" novalidate  (ngSubmit)="save()" #editForm="ngForm">
+                <div >
+                    <div class="paction">
+                        <div class="modal-body">
+                            <p id="jhi-delete-rendezVous-heading">[{{message}}]</p>
+                        </div>
+                <br /><br />
+                    <ul class="triplet" >
+                        <li  class="first col-sm-12  col-lg-6 col-md-6" >
+                            <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="close()">
+                                <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Retour</span>
+                            </button>
+                            <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                                <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                            </button>
+                        </li>
+                        <li   class="snd  col-sm-12  col-lg-6 col-md-6" >
+    
+                        </li>
+                        <li   class="last  col-sm-12  col-lg-6 col-md-6" >
+                            
+                        </li>
+                    </ul>
+                    <br /><br />
+            </form>
+        </div>
+    </div>
+    
+</div>

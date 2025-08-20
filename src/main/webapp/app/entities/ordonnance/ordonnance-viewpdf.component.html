@@ -1,0 +1,145 @@
+<div class="modal-header" style="background-color: white; margin: 30px;">
+
+    <table style="width: 100%;" id="contentPrint" #contentPrint>
+        <tr>
+            <td><img src="../../../content/images/images.png" width="50%" /></td>
+            
+            <td style="width: 80%; text-align:right; font-style: normal; font-size:15px; vertical-align:bottom; font-weight:bolder;">
+                Dakar, le {{infosOrdonnance.ordonnance.dateDelivrance | date:'dd/MM/yyyy'}}
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%; text-align:left; font-style: italic; font-size:15px; font-weight: bolder;">
+                {{infosUser.libelleStructure}}</br>
+                Parcelles Assainies U 19</br>
+                Téléphone 338259741</br>
+            </td>
+            <td style="vertical-align: top;">
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:right; font-size:15px; font-weight: bolder;">
+                <!-- <ngx-barcode [bc-value]="infosOrdonnance.ordonnance.numero" [bc-display-value]="true" [bc-width]="0.8" [bc-height]="20" 
+                [bc-display-value]="false" [bc-font]="Arial" [bc-font-size]="14" [bc-font-weight]="bolder" [bc-text-align]="right"></ngx-barcode> -->
+                <ngx-barcode [bc-value]="infosOrdonnance.ordonnance.numero" [bc-display-value]="false" [bc-width]="1" [bc-height]="25"></ngx-barcode>
+                N° {{infosOrdonnance.ordonnance.numero}}
+                </br></br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center; height: 15%;">
+                <h4 style="font-weight: bold;">ORDONNANCE</h4></br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:left; height: 10%;">
+                <span style="font-weight: bold;">Patient:</span> M. ou Mme {{infosOrdonnance.infosAssure.prenom}} &nbsp; {{infosOrdonnance.infosAssure.nom}}</br></br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+
+                <div *ngIf="infosOrdonnance.ordonnance.natureOrdonnance === 'MEDICAMENT'">
+                    <!-- <div class="card cadre-details"> -->
+                        
+                        <div class="card-header">
+                          <strong>Informations: </strong> Médicaments
+                        </div>
+                        <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-12">
+                                        <div class="table-responsive" *ngIf="infosOrdonnance.medicaments">
+                                                <table class="table dataToPrint">
+                                                    <thead>
+                                                    <tr>
+                                                    <th ></th>
+                                                    <th style="width:30%;"><span>Qté prescrite</span></th>
+                                                    <!-- <th></th> -->
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr *ngFor="let medD of infosOrdonnance.medicaments">
+                                                        <td>{{medD.medicament.nomCommercial}}</td>
+                                                        <td>{{medD.quantitePrescrite}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>&nbsp;</td>
+                                                        <td>&nbsp;</td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                 </div>
+                             </div>
+                        </div>
+                    <!-- </div> -->
+                </div>
+                <div *ngIf="infosOrdonnance.ordonnance.natureOrdonnance === 'PRESTATION'">
+                        <!-- <div class="card cadre-details"> -->
+                            
+                            <div class="card-header">
+                              <strong>Informations: </strong> Prestations
+                            </div>
+                            <div class="card-block">
+                                <div class="row justify-content-center">
+                                    <div class="col-12">
+                                            <div class="table-responsive" *ngIf="infosOrdonnance.prestations">
+                                                    <table class="table">
+                                                        <!-- <thead>
+                                                        <tr>
+                                                            <th ><span>Libellé</span></th>
+                                                            <th ><span>Montant</span></th>
+                                                        </tr>
+                                                        </thead> -->
+                                                        <tbody>
+                                                        <tr *ngFor="let prestD of infosOrdonnance.prestations">
+                                                            <td>{{prestD.prestation.libelle}}</td>
+                                                            <td>{{prestD.quantitePrescrite}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>&nbsp;</td>
+                                                            <td>&nbsp;</td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                     </div>
+                                 </div>
+                            </div>
+                        <!-- </div> -->
+                    </div>
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:right;">
+            <!-- <hr/> -->
+            <span style="font-style: normal; font-weight: bolder; font-size: 15px;">M&eacute;decin traitant:</span> - <br/><br/>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="2" style="text-align:right; height: 50px; font-style: italic;font-size: 14px; ">
+                
+                <div *ngIf="infosOrdonnance.ordonnance.etat === 'TRAITE' ; ">
+                    Cette ordonnance est déjà traité.
+                </div>
+                <div *ngIf="infosOrdonnance.ordonnance.etat === 'GENERE' ; ">
+                    Cette ordonnance est en cours de traitement.
+                </div>  
+            </td>
+        </tr>
+
+    </table>
+    <!-- <div style="position: absolute; bottom: 0; left: 0; right: 0; text-align: center; padding: 20px 0;">
+        <span style="font-style: italic;font-size: 13px; ">Cette ordonnance est en cours de traitement</span>
+    </div> -->
+    <button aria-label="Imprimer" data-dismiss="modal" type="button" (click)="downloadPDF()"><i class="fa fa-print" aria-hidden="true" ></i>
+    </button>
+    <button aria-label="Close" data-dismiss="modal" class="close" type="button" (click)="close()"><span aria-hidden="true">x</span>
+    </button>
+
+</div>
+
+<img src={{capturedImage}}>

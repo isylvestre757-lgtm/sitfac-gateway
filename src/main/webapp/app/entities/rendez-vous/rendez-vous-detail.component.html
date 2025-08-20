@@ -1,0 +1,67 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="rendezVous">
+            <h2><span>Rendez Vous</span> {{rendezVous.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.code}}</span>
+                </dd>
+                <dt><span>Speciality Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.specialityCode}}</span>
+                </dd>
+                <dt><span>Service Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.serviceCode}}</span>
+                </dd>
+                <dt><span>Recipient Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.recipientCode}}</span>
+                </dd>
+                <dt><span>Insured Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.insuredCode}}</span>
+                </dd>
+                <dt><span>Beneficiaire Code</span></dt>
+                <dd>
+                    <span>{{rendezVous.beneficiaireCode}}</span>
+                </dd>
+                <dt><span>Preferred Day</span></dt>
+                <dd>
+                    <span>{{rendezVous.preferredDay}}</span>
+                </dd>
+                <dt><span>Preferred Moment</span></dt>
+                <dd>
+                    <span>{{rendezVous.preferredMoment}}</span>
+                </dd>
+                <dt><span>Start Time</span></dt>
+                <dd>
+                    <span>{{rendezVous.startTime}}</span>
+                </dd>
+                <dt><span>Finish Time</span></dt>
+                <dd>
+                    <span>{{rendezVous.finishTime}}</span>
+                </dd>
+                <dt><span>Status</span></dt>
+                <dd>
+                    <span>{{rendezVous.status}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/rendez-vous', rendezVous.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

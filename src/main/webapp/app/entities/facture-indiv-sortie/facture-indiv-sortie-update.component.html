@@ -1,0 +1,36 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-facture-indiv-sortie-heading">Create or edit a Facture Indiv Sortie</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!factureIndivSortie.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="factureIndivSortie.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_factureIndivId">Facture Indiv Id</label>
+                    <input type="number" class="form-control" name="factureIndivId" id="field_factureIndivId"
+                        [(ngModel)]="factureIndivSortie.factureIndivId" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_sortie">Sortie</label>
+                    <select class="form-control" id="field_sortie" name="sortie" [(ngModel)]="factureIndivSortie.sortie" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="sortieOption.id === factureIndivSortie.sortie?.id ? factureIndivSortie.sortie : sortieOption" *ngFor="let sortieOption of sorties; trackBy: trackSortieById">{{sortieOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,414 @@
+<div class="row justify-content-center">
+    <div class="col-12">
+        <form name="editForm" role="form" novalidate  #editForm="ngForm" (keydown)="keyDownFunction($event)">
+
+            
+            <h2 id="page-heading">
+                <span>Nouvelle Ordonnance</span>
+                <div class="float-right" >
+                    <button type="button" id="jh-create-entity" class="btn btn-info" (click)="previousState()">
+                        <fa-icon [icon]="'arrow-left'"></fa-icon>
+                        <span >
+                        Retour
+                        </span>
+                    </button>
+                    <button type="button" id="save-entity" [disabled]="isSaving" class="btn btn-primary" (click)="save()">
+                        <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                    </button>
+                </div>
+            </h2>
+            <hr>
+            <jhi-alert></jhi-alert>
+            <br/>
+            <div id="navcontainer" [ngClass]="{'list-group-item': true}" >
+                <ul >
+                    <li class="col-sm-12 col-lg-12 col-md-12" >
+                        <label  for="field_modeFacturation">REGIME</label>
+                        <select  id="field_modeFacturation" name="modeFacturation" [(ngModel)]="choixRegime" required (change)="choixRegimeModeFacturation();" style="width: 30%;">
+                            <!-- <option [ngValue]=1>Non</option>
+                            <option [ngValue]=2>Oui</option> -->
+                            <option [ngValue]="regime.code" *ngFor="let regime of regimes;">{{regime.libelle | uppercase}}</option> 
+                                        
+                        </select>
+                    </li>
+                </ul>
+            </div>
+            <div class="row" *ngIf="modeFacturation===1 || modeFacturation===3 || modeFacturation===5">
+                <div class="col-md-12 arrierePlan">
+                    <div class="paction-recherche-duplet">
+                        <ul class="duplet">
+                            <li class="first col-sm-12 col-lg-6 col-md-6">
+                              
+                                <label class="libordonnance" for="field_codeAssureIna" >CODE ASSURE / CNI / INA</label>
+                                <input type="text"  name="codeAssureIna" [(ngModel)]="codeAssureIna" placeholder="CODE ASSURE / CNI / INA" required/>                                   
+                            </li>
+                            <li class="snd col-sm-12 col-lg-6 col-md-6">
+                              
+                                    <label class="libordonnance">Assureur</label>
+                                    <select  id="field_assureur" name="assureur" [(ngModel)]="assureur" (change)="changeAssureur()">
+                                        <option value=""></option>
+                                        <option [ngValue]="assureurOption.id === assureur.id ? assureur : assureurOption" *ngFor="let assureurOption of assureurs;">{{assureurOption.libelle}}</option> 
+                                    </select>
+                                    <button type="button" class="btn btn-info btn-md" (click)="rechercheAssure()" [disabled]="codeAssureIna === null || codeAssureIna === '' || assureur.id === null ">
+                                        <fa-icon [icon]="'search'"></fa-icon>
+                                    </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+                 <div class="row arrierePlan" *ngIf="modeFacturation===2">
+                     <div class="col-sm-12 col-lg-4 col-md-12">
+                         <div class="card">
+                             
+                             <div class="card-header">
+                               <dt><span>1 - Recherche assuré</span></dt>
+                             </div>
+                             <div class="paction-recherche-duplet">
+                                     <ul class="duplet">
+                                         <li class="first col-sm-12 col-lg-5 col-md-12">
+                                             <label class="libordonnance" for="field_piece_recherche">Type Pièce</label>
+                                             <select  class="form-control"  id="field_piece_recherche" name="type_piece_recherche" [(ngModel)]="typePieceRecherche" style="height: 35px" (change)="changeTypePiece()">
+                                                 <option value=null></option>
+                                                 <option value="CARNET_VACCINATION">Carnet Vaccination</option>
+                                                 <option value="CARTE_HOPITAL">Carte Hopital</option>
+                                                 <option value="CNI">CNI</option>
+                                                 <option value="EXTRAIT_DE_NAISSANCE">Extrait de naissance</option>
+                                                 <option value="PASSEPORT">PASSEPORT</option>
+                                                 <option value="PERMIS">Permis</option>
+                                             </select>
+                                             
+                                         </li>
+                                         <li class="snd col-sm-12 col-lg-7 col-md-12">
+                                             <label class="libordonnance" for="field_piece_recherche">Pièce</label>
+                                             <div class="input-group">
+                                                 <input type="text"  class="form-control" [(ngModel)]="pieceRecherche" name="piece_recherche" placeholder="Entrer une pièce" required/>
+                                                 
+                                                 <button type="button" class="btn btn-info btn-md" (click)="rechercheClient()">
+                                                     <fa-icon [icon]="'search'"></fa-icon>
+                                                 </button>
+                                             </div>
+                                         </li>
+                                     </ul>
+                                     <br /><br />
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <div class="col-sm-12 col-lg-8 col-md-12">
+                         <div class="card">
+                             
+                             <div class="card-header">
+                               <dt><span>2 - Recherche assuré</span></dt>
+                             </div>
+                             <div class="paction-recherche-triplet">
+                                     <ul class="triplet">
+
+                                        <li class="first col-sm-12 col-lg-4 col-md-12">
+                                            <label class="libordonnance" for="field_prenom_recherche">Prénom</label>
+                                            <input type="text"  class="form-control" [(ngModel)]="prenomRecherche" name="prenom_recherche" placeholder="Entrer un prénom" required/>
+                                        </li>
+
+                                         <li class="snd col-sm-12 col-lg-4 col-md-12">
+                                             <label class="libordonnance" for="field_nom_recherche">Nom</label>
+                                             <input type="text"  class="form-control" [(ngModel)]="nomRecherche" name="nom_recherche" placeholder="Entrer un nom" required/>
+                                         </li>
+                                      
+                                         <li class="three  col-sm-12 col-lg-3 col-md-12">
+                                             <label class="libordonnance" for="field_date_naissance">Date naissance</label>
+                                          
+                                                 <input
+                                                 type="text"
+                                                 placeholder="JJ/MM/AAAA" 
+                                                 name="dpRecherche"
+                                                 ngbDatepicker #d="ngbDatepicker"
+                                                 [(ngModel)]="dateNaissanceRecherche"
+                                                 (click)="d.toggle()"
+                                                 required>
+                                              
+                                         </li>
+
+                                         <li class="four col-sm-12 col-lg-1 col-md-12">
+                                            <label class="libordonnance" for="field_search"> <span style="color: #f5f5f5">  R </span> </label>
+                                         
+                                            <button type="submit" class="btn btn-info btn-md" (click)="rechercheClientByCriteres()">
+                                                    <fa-icon [icon]="'search'"></fa-icon>
+                                            </button>
+                                       
+                                         </li>
+                                        
+                                     </ul>
+                                  
+                                    
+                                     
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <hr>
+            
+            <div class="row" style="border: 1px solid #DFDFDF;" *ngIf="modeFacturation===1 || modeFacturation===3 || modeFacturation===5">
+                <div class="col-md-12 arrierePlan">
+                    <div class="card" style="border: 1px solid #DFDFDF;">
+                                                    
+                        <div class="card-header">
+                          <dt><span>Etat Civil</span></dt>
+                        </div>
+                        <div class="paction-recherche">
+                                <ul class="triplet">
+                                    <li class="first col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Code assuré</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.immatriculation}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="snd col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Type pièce</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.typePiece}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="three  col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Numéro de pièce</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.piece}}</span>
+                                        </dd>
+                                    </li>
+                                </ul>
+                                <br /><br />
+                                <ul class="triplet">
+                                    <li class="first col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Prénom</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.prenom}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="snd col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Nom</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.nom}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="three  col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Téléphone</span></dt>
+                                        <dd>
+                                            <span>{{infosBeneficiaireRechercheOrdonnance.telephone}}</span>
+                                        </dd>
+                                    </li>
+                                </ul>
+                                
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row" style="border: 1px solid #DFDFDF;" *ngIf="modeFacturation===2">
+                <div class="col-md-12 arrierePlan">
+                    <div class="card" style="border: 1px solid #DFDFDF;">
+                                                    
+                        <div class="card-header">
+                          <dt><span>Etat Civil</span></dt>
+                        </div>
+                        <div class="paction-recherche">
+                                <ul class="triplet">
+                                    <li class="first col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Nom</span></dt>
+                                        <dd>
+                                            <span>{{client.nom}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="snd col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Prénom</span></dt>
+                                        <dd>
+                                            <span>{{client.prenom}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="three  col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Numéro de pièce</span></dt>
+                                        <dd>
+                                            <span>{{client.piece}}</span>
+                                        </dd>
+                                    </li>
+                                </ul>
+                                <br /><br />
+                                <ul class="triplet">
+                                    <li class="first col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Téléphone</span></dt>
+                                        <dd>
+                                            <span>{{client.telephone}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="snd col-sm-12 col-lg-4 col-md-12">
+                                        <dt><span>Date de Naissance</span></dt>
+                                        <dd>
+                                            <span>{{client.dateNaissance | date:'dd/MM/yyyy'}}</span>
+                                        </dd>
+                                    </li>
+                                    <li class="three  col-sm-12 col-lg-4 col-md-12">
+                                        
+                                    </li>
+                                </ul>
+                                
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--/.row-->
+            <div class="row" style="border: 1px solid #DFDFDF;">
+                    
+                <div class="col-md-12 arrierePlan">
+                    <br/>
+                    <div class="premierPlan">
+                            <div class="card premierPlan">
+                                
+                                <div class="card-header">
+                                  <dt><span>Choix prestation</span></dt>
+                                </div>
+                                <div class="paction-recherche">
+                                        <ul class="triplet">
+                                            <li class="first col-sm-12 col-lg-5 col-md-6">
+                                                    <label class="lib-recherche text-truncate" for="field_natureOrdonnance">Nature Ordonnance</label>
+                                                    <select  name="natureOrdonnance" [(ngModel)]="ordonnance.natureOrdonnance" id="field_natureOrdonnance"  (change)="changerNatureOrdonnance()" required>
+                                                        <option value="MEDICAMENT" selected>Médicament</option>
+                                                        <option value="PRESTATION">Prestation</option>
+                                                    </select> 
+                                            </li>
+                                            <li class="snd col-sm-12 col-lg-6 col-md-6">
+                                                <div class="ng-autocomplete espacement premierPlan" *ngIf="ordonnance.natureOrdonnance === 'PRESTATION'">
+                                                        <ng-autocomplete 
+                                                        placeHolder="Entrer le nom d'une prestation, au minimum taper deux caractères."
+                                                        [data]="prestations"
+                                                        [searchKeyword]="keyword"
+                                                        (selected)='selectEvent($event)'
+                                                        (inputChanged)='onChangeSearch($event)'
+                                                        (inputFocused)='onFocused($event)'
+                                                        [itemTemplate]="itemTemplate"
+                                                        >                                 
+                                                        </ng-autocomplete>
+                                                        
+                                                        <ng-template #itemTemplate let-item>
+                                                        <a [innerHTML]="item.libelle"></a>
+                                                        </ng-template>
+                                                </div>
+                                                <div class="ng-autocomplete espacement premierPlan" *ngIf="ordonnance.natureOrdonnance === 'MEDICAMENT'">
+                                                        <ng-autocomplete 
+                                                        placeHolder="Entrer le nom d'un médicament, au minimum taper deux caractères."
+                                                        [data]="medicaments"
+                                                        [searchKeyword]="keywordMedicament"
+                                                        (selected)='selectEvent($event)'
+                                                        (inputChanged)='onChangeSearch($event)'
+                                                        (inputFocused)='onFocused($event)'
+                                                        [itemTemplate]="itemTemplate"
+                                                        >                                 
+                                                        </ng-autocomplete>
+                                                        
+                                                        <ng-template #itemTemplate let-item>
+                                                        <a [innerHTML]="item.nomCommercial"></a>
+                                                        </ng-template>
+                                                </div>
+                                                
+                                            </li>
+                                            <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                
+                                            </li>
+                                        </ul>
+                                        <br /><br />
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                    <div class="card arrierePlan">
+                        <div class="card-header">
+                            <dt><span>Détails</span></dt>
+                        </div>
+                        <br/>
+                        <div class="card-block">
+                            <div class="row justify-content-center">
+                                <div class="col-md-12">
+                                            
+                                        <div class="table-responsive" *ngIf="prestationsChoisies" [hidden]="ordonnance.natureOrdonnance !== 'PRESTATION'">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                    <tr>
+                                                    <th ><span>Libellé</span></th>
+                                                    <th ><span>Qté prescrite</span></th>
+                                                    <!-- <th><span>Renouvelable</span></th> -->
+                                                    <th></th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr *ngFor="let pc of prestationsChoisies; let k = index;">
+                                                        <td>{{pc.prestation.libelle}}</td>
+                                                        <td><input type="number"  name="qte-{{k+1}}" id="field_qte-{{k+1}}"
+                                                            [(ngModel)]="pc.qte" required min="1"/>
+                                                        </td>
+                                                        <!-- <td><input type="checkbox"  name="renouvelable" id="field_renouvelable"
+                                                            [(ngModel)]="pc.renouvelable" (change)="changerMontant(pc)" (keyup)="changerMontant(pc)" (blur)="changerMontant(pc)"/>
+                                                        </td> -->
+                                                        <td>
+                                                            <a (click)="enleverPrestation(pc)"><fa-icon [icon]="'times'"></fa-icon></a>
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive" *ngIf="prestationsChoisies" [hidden]="ordonnance.natureOrdonnance !== 'MEDICAMENT'">
+                                                    <table class="table table-striped">
+                                                        <thead>
+                                                        <tr>
+                                                        <th ><span>Libellé</span></th>
+                                                        <th ><span>Dosage</span></th>
+                                                        <th ><span>Qté prescrite</span></th>
+                                                        <!-- <th><span>Renouvelable</span></th> -->
+                                                        <th><span>Posologie</span></th>
+                                                        <th></th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <tr *ngFor="let md of medicamentsChoisies; let k = index;">
+                                                            <td>{{md.medicament.nomCommercial}}</td>
+                                                            <td>{{md.medicament.dosage}}</td>
+                                                            <td><input type="number"  name="qte-{{k+1}}" id="field_qte-{{k+1}}"
+                                                                [(ngModel)]="md.qte" required min="1"/>
+                                                            </td>
+                                                            <td><input type="text"  name="posologie-{{k+1}}" id="field_posologie-{{k+1}}"
+                                                            [(ngModel)]="md.posologie" required/>
+                                                        </td>
+                                                            <!-- <td><input type="checkbox"  name="renouvelable" id="field_renouvelable"
+                                                                [(ngModel)]="pc.renouvelable" (change)="changerMontant(pc)" (keyup)="changerMontant(pc)" (blur)="changerMontant(pc)"/>
+                                                            </td> -->
+                                                            <td>
+                                                                <a (click)="enleverMedicament(md)"><fa-icon [icon]="'times'"></fa-icon></a>
+                                                            </td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>  
+            
+            </div>
+            <!--/.row-->
+  
+            <br/>
+            <!-- <hr/> -->
+            
+            <div style="text-align: right"> 
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="button" id="save-entity" [disabled]="isSaving" class="btn btn-primary" (click)="save()">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+  </div>
+  

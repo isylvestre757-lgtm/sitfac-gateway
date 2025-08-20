@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="stock">
+            <h2><span>Visualisation du Stock</span> <!--{{stock.id}}--></h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Produit</span></dt>
+                <dd>
+                    <span>{{stock.produit?.libelle}}</span>
+                    <!-- <div *ngIf="stock.produit">
+                            <a [routerLink]="['/produit', stock.produit?.id, 'view']">{{stock.produit?.id}}</a>
+                        </div> -->
+                </dd>
+                <dt><span>Quantité</span></dt>
+                <dd>
+                    <span>{{stock.quantite?.toLocaleString('fr-FR')}}</span>
+                </dd>
+                <dt><span>Date Enregistrement</span></dt>
+                <dd>
+                    <span>{{stock.dateEnregistrement | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                </dd>
+                <dt><span>Date Derniere Modification</span></dt>
+                <dd>
+                    <span>{{stock.dateDerniereModif | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                </dd>
+                
+                <!-- <dt><span>User Insert</span></dt>
+                <dd>
+                    <span>{{stock.userInsert}}</span>
+                </dd>
+                <dt><span>User Update</span></dt>
+                <dd>
+                    <span>{{stock.userUpdate}}</span>
+                </dd> -->
+                <!-- <dt><span>Structure Id</span></dt>
+                <dd>
+                    <span>{{stock.structureId}}</span>
+                </dd> -->
+
+            </dl>
+
+            <button type="submit" (click)="previousState()" class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+<!-- 
+            <button type="button" [routerLink]="['/stock', stock.id, 'edit']" class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button> -->
+        </div>
+    </div>
+</div>

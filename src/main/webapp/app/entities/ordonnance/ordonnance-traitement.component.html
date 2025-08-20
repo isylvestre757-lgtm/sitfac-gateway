@@ -1,0 +1,325 @@
+<div class="row justify-content-center">
+  <div class="col-10">
+      <!-- <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm"> -->
+    <form name="editForm" role="form" novalidate #editForm="ngForm">
+
+        <div class="form-group">
+            <h2 id="jhi-facture-globale-heading">Traitement d'une ordonnance</h2>
+        </div>
+
+        <jhi-alert></jhi-alert>
+        
+
+
+        <div style="text-align: right">
+        <div class="row">                                                            
+            <div class="col-md-8">
+                  <div class="input-group mb-4">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text">Numéro Ordonnance</span>
+                      </div>
+                      <input type="text" class="form-control" name="num_ordonnance" [(ngModel)]="numeroOrdonnance" placeholder="Entrer le numéro ..." required/>
+                      <button type="submit" class="btn btn-info btn-md" (click)="showOrdonnance()">
+                        <fa-icon [icon]="'search'"></fa-icon>
+                      <span class="d-none d-md-inline">Rechercher</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="text-align: right"> 
+                    <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                        <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                    </button>
+                    <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || !isSaving" (click)="save()" class="btn btn-primary">
+                        <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      
+          
+      <!-- <div style="text-align: right"> 
+          <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+              <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+          </button>
+          <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+              <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+      </div>
+      <br/> -->
+      <!-- <hr/> -->
+
+          <!--/.row-->
+          <div class="row" style="border: 1px solid #DFDFDF;">
+              <div class="col-md-12">
+                  <br/>
+                  <!-- debut -->
+                  <div class="card col-md-12">                   
+                  <div class="form-row">
+             
+                      <table style="width:100%;">
+                              <tr> 
+                                  <td>
+                                      <dt><span>Numéro ordonnance</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.numeroOrdonnance}}</span>
+                                      </dd>
+                                  </td>
+                                  <td>
+                                      <dt><span>Date</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.dateDelivrance | date:'dd/MM/yyyy'}}</span>
+                                      </dd>
+                                  </td>
+                                  <td colspan="2">
+                                      <dt><span>Point de Prestation</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.prestataire?.libelle}}</span>
+                                      </dd>
+                                  </td>
+                                  <td>
+                                      <dt><span>Etat</span></dt>
+                                      <dd>
+                                            <span style="color:brown;font-weight: bold ">{{infosOrdonnance.etatOrdonnance}}</span>
+                                      </dd>
+                                  </td>
+
+                              </tr>
+                              <tr> 
+                                  <td width="20%">
+                                      <dt><span>Prénom</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.prenom}}</span>
+                                      </dd>
+                                  </td>
+                                  <td width="20%">
+                                      <dt><span>Nom</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.nom}}</span>
+                                      </dd>
+                                  </td>
+                                  <td width="20%">
+                                      <dt><span>Date de naissance</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.dateNaissance | date:'dd/MM/yyyy'}}</span>
+                                      </dd>
+                                  </td>
+                                  <td width="20%">
+                                      <dt><span>Type de pièce</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.typePiece}}</span>
+                                      </dd>
+                                  </td>
+                                  <td width="20%">
+                                      <dt><span>Numéro de pièce</span></dt>
+                                      <dd>
+                                          <span>{{infosOrdonnance.piece}}</span>
+                                      </dd>
+                                  </td>
+                              </tr>
+                      </table>
+
+                  </div>
+                  </div>
+                  <br/>
+                  <!-- fin -->
+
+                  <!-- debut -->
+                  <div class="card col-md-12">                   
+                        <div class="form-row">
+                   
+                            <table style="width:100%;">
+                                    <tr>
+                                        
+                                        
+                                         <!--    <td width="40%">
+                                        <dt><span>Assureur</span></dt>
+                                            <dd>
+                                                <span></span>
+                                                <select class="form-control" id="field_assureur" name="assureur" [(ngModel)]="v_adhesion" style="height: 35px" (change)="changeAdhesion()">
+                                                    <option [ngValue]="adhesion.structureAffiliationId === v_adhesion?.structureAffiliationId ? v_adhesion : adhesion" *ngFor="let adhesion of infosOrdonnance.adhesions;">{{adhesion.structureAffiliation}}</option> 
+                                                </select>
+                                            </dd>
+                                        </td> 
+                                        <td width="10%">
+                                                
+                                        </td>-->
+                                        <td width="20%">
+                                            
+                                            <dt><span>Type de bénéficiaire</span></dt>
+                                            <dd>
+                                                <span>{{infosOrdonnance.typeBenefDTO?.libelle}}</span>
+                                            </dd>
+                                        </td>
+                                       <!--  <td width="15%">
+                                            <dt><span>I.N.A</span></dt>
+                                            <dd>
+                                                <span>{{infosOrdonnance.immatriculation}}</span>
+                                            </dd>
+                                        </td> -->
+                                        <td width="15%">
+                                            <dt><span>Code Assuré</span></dt>
+                                            <dd>
+                                                <span>{{infosOrdonnance.codeAssure}}</span>
+                                            </dd>
+                                        </td>
+                                            
+                                    </tr>
+                            </table>
+      
+                        </div>
+                        </div>
+                        <br/>
+                        <!-- fin -->
+
+                  <div class="card" *ngIf="infosOrdonnance">
+                      <div class="card-header">
+                          <strong>Détails [{{infosOrdonnance.natureOrdonnance}}]</strong> 
+                      </div>
+                      <br/>
+                      <div class="card-block">
+                          <div class="row justify-content-center">
+                              <div class="col-md-12">
+                                          
+                                  <div class="table-responsive" [hidden]="infosOrdonnance.natureOrdonnance !== 'MEDICAMENT'">
+                                      <table class="table ">
+                                          <thead>
+                                          <tr>
+                                          <th width="40%"><span>Libellé111</span></th>
+                                          <th width="10%"><span>Quantité prescrite</span></th>
+                                          <th width="10%"><span>Taux couv.</span></th>
+                                          <th width="10%"><span>Tiers payant</span></th>
+                                          <th width="10%"><span>Ticket modér.</span></th>
+                                          <th width="10%"><span>Prix Unitaire</span></th>
+                                          <th width="10%"><span>Quantité restante</span></th>
+                                          <th width="10%"><span>Quantité fournie</span></th>
+                                          </tr>
+                                          </thead>
+                                          <tbody>
+                                           <tr *ngFor="let detailOrdonnance of infosOrdonnance.doms">
+                                              <td>{{detailOrdonnance.medicament.nomCommercial}}</td> 
+                                              <td>{{detailOrdonnance.quantitePrescrite}}</td>
+                                            <td>{{detailOrdonnance.tauxCouverture}}</td>
+                                            <td>{{detailOrdonnance.tiersPayant}}</td>
+                                            <td>{{detailOrdonnance.ticketModerateur?.toLocaleString('fr-FR')}}</td>
+                                            <td width="20%"><input type="number" class="form-control" min="0" name="ordonnancePrixunitaire{{detailOrdonnance.id}}" id="field_ordonnancePrixunitaire{{detailOrdonnance.id}}"  [(ngModel)]="detailOrdonnance.montant" min="0" (input)="changementPrixUnitaire()"/></td>
+                                            <td><input type="text" class="form-control" name="ordonnanceQuantiteRestante{{detailOrdonnance.id}}" id="field_ordonnanceQuantiteRestante{{detailOrdonnance.id}}" [(ngModel)]="detailOrdonnance.quantiteRestante" readonly style="text-align: center;"/></td>
+                                            <td><input type="number" class="form-control" min="0" name="ordonnanceQuantiteFournie{{detailOrdonnance.id}}" id="field_ordonnanceQuantiteFournie{{detailOrdonnance.id}}" [(ngModel)]="detailOrdonnance.quantiteFournie" min="0" (input)="verifQuantite(detailOrdonnance)" (blur)="verifQuantite(detailOrdonnance)" pattern="\d*" maxlength="5" style="text-align: center;"/></td>
+                                        
+                                        </tr>
+
+                                          <tr> 
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+                                          </tr> 
+                                          </tbody>
+                                          <tfoot *ngIf="infosOrdonnance.doms && infosOrdonnance.doms.length">
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <!-- <td></td> -->
+                                                <!-- <td></td> -->
+                                                <th colspan="5" style="text-align: right;">
+                                                    <span>Montant à payer par le bénéficiaire :   </span> <span style="color:darkblue;font-weight: bold ">{{montant_total_beneficiaire?.toLocaleString('fr-FR')}}</span><br/>
+                                                    <span>Montant à payer par l'assureur :   </span> <span style="color:darkorange;font-weight: bold ">{{montant_total_assureur?.toLocaleString('fr-FR')}}</span><br/>
+                                                    <span>Montant Total :   </span> <span style="color:brown;font-weight: bold ">{{montant_total?.toLocaleString('fr-FR')}}</span><br/>
+                                                </th>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                          </tfoot>
+                                      </table>
+                                  </div>
+
+
+
+
+
+                                  <div class="table-responsive" [hidden]="infosOrdonnance.natureOrdonnance !== 'PRESTATION'">
+                                        <table class="table ">
+                                            <thead>
+                                            <tr>
+                                            <th width="40%"><span>Libellé222</span></th>
+                                            <th width="10%"><span>Quantité prescrite</span></th>
+                                            <th width="10%"><span>Taux couv.</span></th>
+                                            <th width="10%"><span>Tiers payant</span></th>
+                                            <th width="10%"><span>Ticket modér.</span></th>
+                                            <th width="10%"><span>Prix Unitaire</span></th>
+                                            <th width="10%"><span>Quantité restante</span></th>
+                                            <th width="10%"><span>Quantité fournie</span></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                             <tr *ngFor="let detailOrdonnance of infosOrdonnance.dops">
+                                              <td>{{detailOrdonnance.prestation.libelle}}</td>
+                                              <td>{{detailOrdonnance.quantitePrescrite}}</td>
+                                              <td>{{detailOrdonnance.tauxCouverture}}</td>
+                                              <td>{{detailOrdonnance.tiersPayant}}</td>
+                                              <td>{{detailOrdonnance.ticketModerateur}}</td>
+                                              <td width="20%"><input type="number" class="form-control" name="ordonnancePrixunitaire{{detailOrdonnance.id}}"     id="field_ordonnancePrixunitaire{{detailOrdonnance.id}}"     [(ngModel)]="detailOrdonnance.montant" (input)="changementPrixUnitaire()"/></td>
+                                              <td><input type="text"   class="form-control" name="ordonnanceQuantiteRestante{{detailOrdonnance.id}}" id="field_ordonnanceQuantiteRestante{{detailOrdonnance.id}}" [(ngModel)]="detailOrdonnance.quantiteRestante" readonly style="text-align: center;"/></td>
+                                              <td><input type="text"   class="form-control" name="ordonnanceQuantiteFournie{{detailOrdonnance.id}}"  id="field_ordonnanceQuantiteFournie{{detailOrdonnance.id}}"  [(ngModel)]="detailOrdonnance.quantiteFournie" pattern="\d*" maxlength="2" (input)="verifQuantite(detailOrdonnance)" (blur)="verifQuantite(detailOrdonnance)" style="text-align: center;"/></td>
+                                            </tr> 
+  
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr> 
+                                            </tbody>
+                                            <tfoot *ngIf="infosOrdonnance.dops && infosOrdonnance.dops.length">
+                                              <tr>
+                                                  <td></td>
+                                                  <td></td>
+                                                  <td></td>
+                                                  <!-- <td></td> -->
+                                                  <!-- <td></td> -->
+                                                  <th colspan="5" style="text-align: right;">
+                                                      <span>Montant à payer par le bénéficiaire :   </span> <span style="color:darkblue;font-weight: bold ">{{montant_total_beneficiaire}}</span><br/>
+                                                      <span>Montant à payer par l'assureur :   </span> <span style="color:darkorange;font-weight: bold ">{{montant_total_assureur}}</span><br/>
+                                                      <span>Montant Total :   </span> <span style="color:brown;font-weight: bold ">{{montant_total}}</span><br/>
+                                                  </th>
+                                                  <td></td>
+                                                  <td></td>
+                                              </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <br/>
+              </div>  
+          
+          </div>
+          <!--/.row-->
+
+          <br/>
+          <!-- <hr/> -->
+          
+          <div style="text-align: right"> 
+              <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                  <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+              </button>
+              <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || !isSaving" (click)="save()" class="btn btn-primary">
+                  <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+              </button>
+          </div>
+      </form>
+  </div>
+</div>

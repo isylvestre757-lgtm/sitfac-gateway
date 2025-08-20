@@ -1,0 +1,43 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="factureIndividuelRejet">
+            <h2><span>Facture Individuel Rejet</span> {{factureIndividuelRejet.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Commentaire</span></dt>
+                <dd>
+                    <span>{{factureIndividuelRejet.commentaire}}</span>
+                </dd>
+                <dt><span>Date Rejet</span></dt>
+                <dd>
+                    <span>{{factureIndividuelRejet.dateRejet}}</span>
+                </dd>
+                <dt><span>Facture Individuel</span></dt>
+                <dd>
+                    <div *ngIf="factureIndividuelRejet.factureIndividuel">
+                        <a [routerLink]="['/facture-individuel', factureIndividuelRejet.factureIndividuel?.id, 'view']">{{factureIndividuelRejet.factureIndividuel?.id}}</a>
+                    </div>
+                </dd>
+                <dt><span>Motif Rejet Facture</span></dt>
+                <dd>
+                    <div *ngIf="factureIndividuelRejet.motifRejetFacture">
+                        <a [routerLink]="['/motif-rejet-facture', factureIndividuelRejet.motifRejetFacture?.id, 'view']">{{factureIndividuelRejet.motifRejetFacture?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/facture-individuel-rejet', factureIndividuelRejet.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

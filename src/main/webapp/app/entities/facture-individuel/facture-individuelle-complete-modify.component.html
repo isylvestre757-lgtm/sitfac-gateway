@@ -1,0 +1,542 @@
+
+
+<div class="row justify-content-center">
+        
+        <div class="col-12">
+            <form name="editForm" role="form" novalidate  #editForm="ngForm" (keydown)="keyDownFunction($event)">
+                <div class="form-group">
+                            <h2 id="page-heading">
+                                <span>Modification facture n° {{factureIndividuel.numero}}</span>
+                                <div class="float-right">
+                                    <button id="jh-create-entity" class="btn btn-info" (click)="previousState()">
+                                        <fa-icon [icon]="'arrow-left'"></fa-icon>
+                                        <span >
+                                        Retour
+                                        </span>
+                                    </button>
+                                </div>
+                            </h2>
+                            <hr>
+                            <jhi-alert></jhi-alert>
+                            <ngb-tabset #t="ngbTabset" (tabChange)="beforeChange($event,t,1)">
+                                <ngb-tab id="infos-assures">
+                                    <ng-template ngbTabTitle><b>Infos Assuré</b> </ng-template>
+                                    <ng-template ngbTabContent>
+                                        
+                                        <hr>
+                                        <div *ngIf="modeFacturation === 1 || modeFacturation === 3" style="border: 1px dashed #495059; padding:20px 20px 0px 20px;">
+                                            <div class="row arrierePlan"  >
+                                                <div class="col-md-12" >
+                                                    <div class="card">
+                                                        
+                                                        <div class="card-header">
+                                                          <dt><span>Couverture</span></dt>
+                                                        </div>
+                                                        <div class="paction">
+                                                            <ul class="triplet">
+                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_ina">INA</label>
+                                                                    <input type="text" class="form-control"  name="type_ina" id="field_ina"
+                                                                        [(ngModel)]="infosFactureIndividuelle.immatriculation" readonly/>
+                                                                </li>
+                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_regime">Régime</label>
+                                                                    <input type="text" class="form-control"  name="regime" id="field_regime"
+                                                                        [(ngModel)]="infosFactureIndividuelle.regime" readonly/>
+                                                                </li>
+                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_structure_affiliation">Structure d'assurance</label>
+                                                                    <input type="text" class="form-control" name="structure_affiliation" id="field_structure_affiliation"
+                                                                        [(ngModel)]="infosFactureIndividuelle.structureAffiliation" readonly/>
+                                                                </li>
+                                                            </ul>
+                                                            <br /><br />
+                                                            
+                                                            <ul class="triplet">
+                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_code">Code assuré</label>
+                                                                    <input type="text" class="form-control" name="code" id="field_code"
+                                                                        [(ngModel)]="infosFactureIndividuelle.codeAssure" readonly/>
+                                                                </li>
+                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_typeBeneficiaire">Type bénéfciaire</label>
+                                                                    <input type="text" class="form-control" name="typeBeneficiaire" id="field_typeBeneficiaire"
+                                                                        [(ngModel)]="infosFactureIndividuelle.typeBeneficiaire" readonly/>
+                                                                </li>
+                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_periodeCouverture">Période Couverture</label>
+                                                                    <input type="text" class="form-control" name="periodeCouverture" id="field_periodeCouverture"
+                                                                        [(ngModel)]="infosFactureIndividuelle.periodeCouverture" readonly/>
+                                                                </li>
+                                                            </ul>
+                                                            <br /><br />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                            <div class="row arrierePlan">
+                                                    <div class="col-md-6 ">
+                                                        <div class="card cadre_assure">
+                                                            
+                                                            <div class="card-header">
+                                                              <dt><span>Etat Civil</span></dt>
+                                                            </div>
+                                                                <div class="paction">
+                                                                    <ul class="triplet">
+                                                                        <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                            <label class="lib-facture-indiv text-truncate" for="field_type_piece">Type pièce</label>
+                                                                            <input type="text" class="form-control"  name="type_piece" id="field_type_piece"
+                                                                                [(ngModel)]="infosFactureIndividuelle.typePiece" readonly/>
+                                                                        </li>
+                                                                        <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                            <label class="lib-facture-indiv text-truncate" for="field_piece">Pièce</label>
+                                                                            <input type="text" class="form-control"  name="piece" id="field_piece"
+                                                                                [(ngModel)]="infosFactureIndividuelle.piece" readonly/>
+                                                                        </li>
+                                                                        <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                            <label class="lib-facture-indiv text-truncate" for="field_piece">Date de naissance</label>
+                                                                            <input type="date"  class="form-control" style="padding-top:0;" name="dateNaissance" id="field_dateNaissance"
+                                                                                [(ngModel)]="infosFactureIndividuelle.dateNaissance" readonly/>
+                                                                        </li>
+                                                                    </ul>
+                                                                    <br /><br />
+                                                                    <ul class="triplet">
+                                                                            <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_prenom">Prénom</label>
+                                                                                <input type="text" class="form-control" name="prenom" id="field_prenom"
+                                                                                    [(ngModel)]="infosFactureIndividuelle.prenom" readonly/>
+                                                                            </li>
+                                                                            <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_nom">Nom</label>
+                                                                                <input type="text" class="form-control" name="nom" id="field_nom"
+                                                                                     [(ngModel)]="infosFactureIndividuelle.nom" readonly/>
+                                                                            </li>
+                                                                            <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_genre">Genre</label>
+                                                                                <input type="text" class="form-control"  name="genre" id="field_genre"
+                                                                                    [(ngModel)]="infosFactureIndividuelle.genre" readonly/>
+                                                                            </li>
+                                                                        </ul>
+                                                                        <br /><br />
+                                                                        <ul class="triplet">
+                                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                        <label class="lib-facture-indiv text-truncate" for="field_profession">Profession</label>
+                                                                                        <input type="text" class="form-control" name="profession" id="field_profession"
+                                                                                            [(ngModel)]="infosFactureIndividuelle.profession" readonly/>
+                                                                                </li>
+                                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                        <label class="lib-facture-indiv text-truncate" for="field_adresse">Adresse</label>
+                                                                                    <input type="text" class="form-control" name="adresse" id="field_adresse"
+                                                                                        [(ngModel)]="infosFactureIndividuelle.adresse" maxlength="30" readonly/>
+                                                                                </li>
+                                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                        <label class="lib-facture-indiv text-truncate" for="field_telephone">Téléphone</label>
+                                                                                    <input type="text" class="form-control" name="telephone" id="field_telephone"
+                                                                                        [(ngModel)]="infosFactureIndividuelle.telephone" maxlength="15" readonly/>
+                                                                                </li>
+                                                                            </ul>
+                                                                            <br /><br />
+                                                                </div>
+                                                            </div>
+                                                            <br />
+                                
+                                                            
+                                                        </div>
+                                    
+                                                        <div class="col-sm-12 col-lg-6 col-md-6">
+                                                            <div class="col-md-12">
+                                                                <!-- Infos Accompagnant -->
+                                                                <div class="panel-body">
+                                                                    <div class="card  cadre_assure">
+                                                                        <div class="card-header">
+                                                                            <dt><span>Accompagnant</span></dt>
+                                                                        </div>
+                                                                        <div class="paction">
+                                                                            <ul class="triplet">
+                                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_type_pieceAccompagnant">Type pièce</label>
+                                                                                    <input type="text" class="form-control" name="type_pieceAccompagnant" id="field_pieceAccompagnant" 
+                                                                                        value="CNI" readonly/>
+                                                                                </li>
+                                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_pieceAccompagnant">Pièce</label>
+                                                                                    <input type="text" class="form-control" name="pieceAccompagnant" id="field_pieceAccompagnant"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantCni" maxlength="50" readonly/>
+                                                                                </li>
+                                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantTel">Téléphone</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantTel" id="field_accompagnantTel"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantTel" maxlength="50" disabled/>
+                                                                                </li>
+                                                                            </ul>
+                                                                            <br /><br />
+                                                                            <ul class="triplet">
+                                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantNom">Nom</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantNom" id="field_accompagnantNom"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantNom" maxlength="50" disabled/>
+                                                                                </li>
+                                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                                              <label class="lib-facture-indiv text-truncate" for="field_accompagnantPrenom">Prénom</label>
+                                                                                                              <input type="text" class="form-control" name="accompagnantPrenom" id="field_accompagnantPrenom"
+                                                                                                                  [(ngModel)]="factureIndividuel.accompagnantPrenom" maxlength="50" disabled/>
+                                                                                </li>
+                                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantRelation">Lien de parenté</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantRelation" id="field_accompagnantRelation"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantRelation" maxlength="50" disabled/>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                            
+                                                                </div>
+                                                                <!-- Fin Infos Accompagnant -->
+                                                            <!--<br />-->
+                                                            </div>
+                                                        </div>
+                                    
+                                                    </div> 
+                                        </div>
+                                        <!-- Infos Initiative Gratuité -->
+                                        <div *ngIf="modeFacturation === 2" style="border: 1px dashed #495059; padding:20px 20px 0px 20px;">
+                                            <div class="row arrierePlan" >
+                                                <div class="col-md-12">
+                                                    <div class="card">
+                                                        
+                                                        <div class="card-header">
+                                                          <dt><span>Couverture</span></dt>
+                                                        </div>
+                                                        <div class="paction">
+                                                            <ul class="triplet">
+                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_regime">Régime</label>
+                                                                    <input type="text" class="form-control"  name="regime" id="field_regime"
+                                                                        [(ngModel)]="structure.type.code" readonly/>
+                                                                </li>
+                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_structure_affiliation">Structure d'assurance</label>
+                                                                    <input type="text" class="form-control" name="structure_affiliation" id="field_structure_affiliation"
+                                                                        [(ngModel)]="structure.libelle" readonly/>
+                                                                </li>
+                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_typeBeneficiaire">Type bénéfciaire</label>
+                                                                    <select   id="field_typeBeneficiaire" name="typeBeneficiaire" [(ngModel)]="typeBeneficiaire" (change)="changerTypeBeneficiaire()" disabled>
+                                                                        <option [ngValue]="typeBeneficiaireOption.id === typeBeneficiaire?.id ? typeBeneficiaire : typeBeneficiaireOption" *ngFor="let typeBeneficiaireOption of typeBeneficiaires;">{{typeBeneficiaireOption.libelle}}</option> 
+                                                                    </select>
+                                                                </li>
+                                                            </ul>
+                                                            <br /><br />
+                                                            
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                            <div class="row arrierePlan">
+                                                <div class="col-md-6">
+                                                    <div class="card cadre_assure">
+                                                            
+                                                        <div class="card-header">
+                                                            <dt><span>Etat Civil</span></dt>
+                                                        </div>
+                                                        <div class="paction">
+                                                            <ul class="triplet">
+                                                                <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_type_piece">Type pièce</label>
+                                                                    <input type="text" class="form-control"  name="type_piece" id="field_type_piece"
+                                                                        [(ngModel)]="client.typePiece" readonly/>
+                                                                </li>
+                                                                <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_piece">Pièce</label>
+                                                                    <input type="text" class="form-control"  name="piece" id="field_piece"
+                                                                        [(ngModel)]="client.piece" readonly/>
+                                                                </li>
+                                                                <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                    <label class="lib-facture-indiv text-truncate" for="field_piece">Date de naissance</label>
+                                                                    <input type="date"  class="form-control" style="padding-top:0;" name="dateNaissance" id="field_dateNaissance"
+                                                                        [(ngModel)]="client.dateNaissance" readonly/>
+                                                                </li>
+                                                            </ul>
+                                                            <br /><br />
+                                                            <ul class="triplet">
+                                                                    <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                        <label class="lib-facture-indiv text-truncate" for="field_prenom">Prénom</label>
+                                                                        <input type="text" class="form-control" name="prenom" id="field_prenom"
+                                                                            [(ngModel)]="client.prenom" readonly/>
+                                                                    </li>
+                                                                    <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                        <label class="lib-facture-indiv text-truncate" for="field_nom">Nom</label>
+                                                                        <input type="text" class="form-control" name="nom" id="field_nom"
+                                                                                [(ngModel)]="client.nom" readonly/>
+                                                                    </li>
+                                                                    <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                        <label class="lib-facture-indiv text-truncate" for="field_genre">Genre</label>
+                                                                        <input type="text" class="form-control"  name="genre" id="field_genre"
+                                                                            [(ngModel)]="client.genre" readonly/>
+                                                                    </li>
+                                                                </ul>
+                                                                <br /><br />
+                                                                <ul class="triplet">
+                                                                        <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_profession">Profession</label>
+                                                                                <input type="text" class="form-control" name="profession" id="field_profession"
+                                                                                    [(ngModel)]="client.profession" readonly/>
+                                                                        </li>
+                                                                        <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_adresse">Adresse</label>
+                                                                            <input type="text" class="form-control" name="adresse" id="field_adresse"
+                                                                                [(ngModel)]="client.adresse" maxlength="30" readonly/>
+                                                                        </li>
+                                                                        <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_telephone">Téléphone</label>
+                                                                            <input type="text" class="form-control" name="telephone" id="field_telephone"
+                                                                                [(ngModel)]="client.telephone" maxlength="15" readonly/>
+                                                                        </li>
+                                                                    </ul>
+                                                                    <br /><br />
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                
+                                                            
+                                                </div>
+                                    
+
+                                                <div class="col-sm-12 col-lg-6 col-md-6" >
+                                                    <div class="col-md-12">
+                                                    <!-- Infos Accompagnant -->
+                                                        <div class="panel-body">
+                                                            <div class="card cadre_assure">
+                                                                <div class="card-header">
+                                                                    <dt><span>Accompagnant</span></dt>
+                                                                </div>
+                                                                <div class="paction">
+                                                                    <ul class="triplet">
+                                                                        <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_type_pieceAccompagnant">Type pièce</label>
+                                                                                    <input type="text" class="form-control" name="type_pieceAccompagnant" id="field_nin"
+                                                                                    value="CNI" disabled/>
+                                                                        </li>
+                                                                        <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_pieceAccompagnant">Pièce</label>
+                                                                                    <input type="text" class="form-control" name="pieceAccompagnant" id="field_pieceAccompagnant"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantCni" maxlength="50" disabled/>
+                                                                        </li>
+                                                                        <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantTel">Téléphone</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantTel" id="field_accompagnantTel"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantTel" maxlength="50" disabled/>
+                                                                        </li>
+                                                                        <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantNom">Nom</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantNom" id="field_accompagnantNom"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantNom" maxlength="50" disabled/>
+                                                                        </li>
+                                                                        <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantPrenom">Prénom</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantPrenom" id="field_accompagnantPrenom"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantPrenom" maxlength="50" disabled/>
+                                                                        </li>
+                                                                        <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_accompagnantRelation">Lien de parenté</label>
+                                                                                    <input type="text" class="form-control" name="accompagnantRelation" id="field_accompagnantRelation"
+                                                                                        [(ngModel)]="factureIndividuel.accompagnantRelation" maxlength="50" disabled/>
+                                                                        </li>
+                                                                    </ul>
+                                                                   
+                                                                </div>
+                                                            </div>
+                                                                            
+                                                        </div>
+                                                        <!-- Fin Infos Accompagnant -->
+                                                        <br />
+                                                    </div>
+                                                </div>
+                                                 
+                                            </div> 
+                                  
+                                          
+                                        </div>
+                                        <!-- Fin Infos Initiative Gratuité -->
+                                        <h2 id="page-heading">
+                                            <div class="float-right float">
+                                                <button type="button" id="jh-create-entity" class="btn btn-info" (click)="validationPage1(t,2)">
+                                                    <span >Suivant</span>
+                                                    <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                                                </button>
+                                            </div>
+                                        </h2>
+                                    </ng-template>
+                                </ngb-tab>
+                                <ngb-tab id="infos-prestations">
+                                    <ng-template ngbTabTitle><b>Infos Prestations</b> </ng-template>
+                                    <ng-template ngbTabContent>
+                                            <h2 id="page-heading">
+                                                    <div class="float-right">
+                                                        <!-- <button type="button" id="save-entity" [disabled]="isSaving" class="btn btn-primary" (click)="save()">
+                                                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                                                        </button> -->
+                                                    </div>
+                                                </h2>
+                                                <br/><br/>
+                                            <div class="row">
+                                                    <div class="col-md-12 premierPlan">
+                                                        <div class="card">
+                                                            
+                                                            <div class="card-header">
+                                                              <dt><span>Facture</span></dt>
+                                                            </div>
+                                                            <div class="paction">
+                                                                    <ul class="triplet">
+                                                                        <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_serviceTraitant">Service traitant</label>
+                                                                                <input type="text" class="form-control"  name="serviceTraitant" id="field_serviceTraitant"
+                                                                                    [(ngModel)]="factureIndividuel.serviceTraitant" maxlength="50" required/>
+                                                                        </li>
+                                                                        <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                <label class="lib-facture-indiv text-truncate" for="field_medecinTraitant">Médecin traitant</label>
+                                                                                <input type="text" class="form-control"  name="medecinTraitant" id="field_medecinTraitant"
+                                                                                    [(ngModel)]="factureIndividuel.medecinTraitant" maxlength="50"/>
+                                                                        </li>
+                                                                        <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                
+                                                                        </li>
+                                                                    </ul>
+                                                                    <br /><br /><br />
+                                                                    <ul class="triplet">
+                                                                            <li class="first col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_montantTotal">Montant Facture</label>
+                                                                                    <input type="text" class="form-control" name="montantTotal" id="field_montantTotal"
+                                                                                        [(ngModel)]="factureIndividuel.montant" readonly/>
+                                                                            </li>
+                                                                            <li class="snd col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_ticketModerateur">Ticket modérateur</label>
+                                                                                    <input type="text" class="form-control" name="ticketModerateur" id="field_ticketModerateur"
+                                                                                        [(ngModel)]="factureIndividuel.ticketModerateur" readonly/>
+                                                                            </li>
+                                                                            <li class="last col-sm-12 col-lg-4 col-md-6">
+                                                                                    <label class="lib-facture-indiv text-truncate" for="field_tiersPayant">Tiers payant</label>
+                                                                                    <input type="text" class="form-control"  name="tiersPayant" id="field_tiersPayant"
+                                                                                        [(ngModel)]="factureIndividuel.tiersPayant" readonly/>
+                                                                            </li>
+                                                                    </ul>
+                                                                    
+                                                                </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                        <!-- Infos Prestations -->
+                                        <div class="panel-body">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <dt><span>Prestations</span></dt>
+                                                    </div>
+                                                    <div class="card-block">
+                                                            
+                                                    </div>
+                                                </div>
+                                                <div id="navcontainer"  [ngClass]="{'list-group-item': true}">
+                                                        <div >
+                                                                <label  class="libRecherche" for="field_motCles">Saisir Nom Prestation</label>
+                                                                <ng-autocomplete 
+                                                                placeHolder="Entrer le nom d'une prestation, au minimum taper deux caractères."
+                                                                [data]="prestations"
+                                                                [searchKeyword]="keyword"
+                                                                (selected)='selectEvent($event)'
+                                                                (inputChanged)='onChangeSearch($event)'
+                                                                (inputFocused)='onFocused($event)'
+                                                                [itemTemplate]="itemTemplate">                                 
+                                                                </ng-autocomplete>
+                                                                
+                                                                <ng-template #itemTemplate let-item>
+                                                                <a [innerHTML]="item.libelle"></a>
+                                                                </ng-template>
+                                                                
+                                                                <!-- <ng-template #notFoundTemplate let-notFound>
+                                                                <div [innerHTML]="notFound"></div>
+                                                                </ng-template> -->
+                                                        </div>
+                                                        <div class="table-responsive" *ngIf="prestationsChoisies" id="contenuTabPresta">
+                                                            <table class="table table-striped">
+                                                                <thead>
+                                                                <tr>
+                                                                <th ><span>Libellé</span></th>
+                                                                <th ><span>Qté</span></th>
+                                                                <th><span>Mesure</span></th>
+                                                                <th><span>Montant</span></th>
+                                                                <th><span>Taux</span></th>
+                                                                <th><span>Part Client</span></th>
+                                                                <th><span>Part Assureur</span></th>
+                                                                <th><span>Produits</span></th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                <tr *ngFor="let pc of prestationsChoisies; let k = index;">
+                                                                    <td>{{pc.prestation.libelle === undefined ? pc.prestation : pc.prestation.libelle }}</td>
+                                                                    <td><input type="number"  name="qteNbreJour-{{k+1}}" id="field_qteNbreJour-{{k+1}}"
+                                                                        [(ngModel)]="pc.qteNbreJour" (change)="changerMontant(pc)" (keyup)="changerMontant(pc)" (blur)="changerMontant(pc)"/>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select name="mesure-{{k+1}}" [(ngModel)]="pc.mesure" id="field_mesure-{{k+1}}"  required>
+                                                                            <option value="UNITE" selected>Unité</option>
+                                                                            <option value="JOUR">Jour</option>
+                                                                            <option value="SCEANCE">Scéance</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td><input type="number"  name="montant-{{k+1}}" id="field_montant-{{k+1}}"
+                                                                        [(ngModel)]="pc.montant" (change)="changerMontant(pc)" (keyup)="changerMontant(pc)" (blur)="changerMontant(pc)"/>
+                                                                    </td>
+                                                                    <td>
+                                                                        {{pc.tauxCouverture}}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{pc.partClient}}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{pc.partAssureur}}
+                                                                    </td>
+                                                                    <td>
+                                                                        <ul class="table-responsive">
+                                                                            <ng-container *ngFor="let p of pc.produits" >
+                                                                                <label class="lib-produit text-truncate" >{{p.libelleProduit}}</label>
+                                                                                <li *ngFor="let qte of p.quantiteStockArray; let i = index;" class="consommable">
+                                                                                    <!-- <label class="lib-consommable text-truncate" for="field_tiersPayant">Référence {{i+1}}</label> -->
+                                                                                    <!-- <input type="text"  [(ngModel)]="pc.references[p.idProduit][i]" class="lib-consommable" name="Ref{{p.prestationId}}-{{i+1}}" id="field_Ref{{p.prestationId}}-{{i+1}}" placeholder="Référence {{i+1}}" required> -->
+                                                                                    <input type="text"  [(ngModel)]="p.references[i]" class="lib-consommable" name="Ref{{p.prestationId}}-{{i+1}}" id="field_Ref{{p.prestationId}}-{{i+1}}" placeholder="Référence {{i+1}}" required>
+                                                                                </li>
+                                                                            </ng-container>
+                                                                        </ul>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a (click)="enlever(pc)"><fa-icon [icon]="'times'"></fa-icon></a>
+                                                                    </td>
+                                                                    
+                                                                </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                </div>
+                                                <h2 id="page-heading premierPlan">
+                                                    <div class="float-right">
+                                                        <!-- <button type="button" id="save-entity" [disabled]="isSaving" class="btn btn-primary" (click)="save()">
+                                                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                                                        </button> -->
+                                                    </div>
+                                                </h2>
+                                        </div>
+                                        <!-- Fin Infos Prestations -->
+                                    </ng-template>
+                                </ngb-tab>
+                            </ngb-tabset>
+
+                </div> 
+     
+                <div>
+                </form>
+
+        </div>
+    </div>
+    

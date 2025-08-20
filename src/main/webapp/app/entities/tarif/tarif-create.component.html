@@ -1,0 +1,92 @@
+<div class="row justify-content-center">
+    <div class="col-10">
+        <div>
+            <div class="float-left">
+                <h2 id="jhi-paquet-soins-heading">Ajouter un tarif</h2>
+            </div>
+            <div class="float-right">
+                <img src="../../../content/images/chargement.gif" *ngIf="isSaving" />
+                <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="button" id="save-entity" [disabled]=" isSaving" class="btn btn-primary" (click)='enregistrer()'>
+                            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                        </button>
+            </div>
+            
+        </div>
+        <jhi-alert></jhi-alert>
+        <jhi-alert-info></jhi-alert-info>
+        <br /> <br /><br /><br /><br />
+        <div class="table-responsive" *ngIf="tarifs">
+            <table class="table table-striped">
+                <thead>
+                    <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+                        <th>
+                            <!-- <input type="checkbox" [disabled]="isSaving" [(ngModel)]="allItemsSelected"
+                                (change)="selectAll($event)"> -->
+                        </th>
+                        <th jhiSortBy="prestation.id"><span>Prestation</span>
+                            <fa-icon [icon]="'sort'"></fa-icon>
+                        </th>
+                        <th jhiSortBy="tarifMin"><span>Tarif Min</span>
+                            <fa-icon [icon]="'sort'"></fa-icon>
+                        </th>
+                        <th jhiSortBy="tarifMax"><span>Tarif Max</span>
+                            <fa-icon [icon]="'sort'"></fa-icon>
+                        </th>
+                        <th jhiSortBy="estFixe"><span>Est Fixe</span>
+                            <fa-icon [icon]="'sort'"></fa-icon>
+                        </th>
+                        <th jhiSortBy="estUnitaire"><span>Est Unitaire</span>
+                            <fa-icon [icon]="'sort'"></fa-icon>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let tarif of tarifs ;trackBy: trackId">
+                        <td> <input type="checkbox" [disabled]="tarif.isPresent" [(ngModel)]="tarif.isChecked"
+                                (change)="save($event, tarif)"></td>
+                        <td>{{tarif.prestation?.libelle}}</td>
+                        <td>
+                            <!-- {{tarif.tarifMin}} -->
+                            <div class="col-8">
+                                <input type="number" class="form-control" name="tarifMin" id="field_tarifMin"
+                                    [(ngModel)]="tarif.tarifMin" />
+                            </div>
+                        </td>
+                        <td>{{tarif.tarifMax}}</td>
+                        <td>
+                            <div *ngIf="tarif.estFixe">
+                                <span class="badge badge-success">OUI</span>
+                            </div>
+                            <div *ngIf="!tarif.estFixe">
+                                <span class="badge badge-danger">NON</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div *ngIf="tarif.estUnitaire">
+                                <span class="badge badge-success">OUI</span>
+                            </div>
+                            <div *ngIf="!tarif.estUnitaire">
+                                <span class="badge badge-danger">NON</span>
+                            </div>
+                        </td>
+
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="tarifs && tarifs.length">
+            <div class="row justify-content-center">
+                <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage">
+                </jhi-item-count>
+            </div>
+            <div class="row justify-content-center">
+                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5"
+                    [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+            </div>
+        </div>
+    </div>
+</div>

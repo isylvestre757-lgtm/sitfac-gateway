@@ -1,0 +1,22 @@
+<form name="deleteForm" (ngSubmit)="confirmContinue()">
+    <div class="modal-header">
+        <h4 class="modal-title" style="font-weight: bold;">Confirmation</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                (click)="clear()">&times;</button>
+    </div>
+    <div class="modal-body">
+        <jhi-alert-error></jhi-alert-error>
+        <p id="jhi-delete-factureIndividuel-heading" style="font-weight: bold; font-size: 20px; color: brown; text-align: center;">
+            Cette personne est dans une structure d'assurance mais elle ne peut pas bénéficier des prestations de son régime  </br>car elle est en période d'observation. </br> 
+            Voulez vous continuer avec les gratuités ?
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clear()">
+            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Non, sortir de la facturation.</span>
+        </button>
+        <button id="jhi-confirm-delete-factureIndividuel" type="submit" class="btn btn-danger">
+            <fa-icon [icon]="'times'"></fa-icon>&nbsp;<span>Oui, continuer.</span>
+        </button>
+    </div>
+</form>

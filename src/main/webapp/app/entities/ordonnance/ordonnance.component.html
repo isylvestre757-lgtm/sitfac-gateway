@@ -1,0 +1,97 @@
+<div>
+    <h2 id="page-heading">
+        <span>Ordonnances</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-ordonnance" [routerLink]="['/ordonnance/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Créer une ordonnance
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>                                         
+        <div>
+            <h4>Recherche </h4>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Date début</span>
+                </div>
+                <input type="date" class="form-control" name="start" [(ngModel)]="dateDebut" required/>
+                                                 
+                <div class="input-group-append">
+                    <span class="input-group-text">Date fin</span>
+                </div>
+                <input type="date" class="form-control" name="end" [(ngModel)]="dateFin" required/>
+
+                <div class="input-group-append">
+                    <span class="input-group-text">Mot clés</span>
+                </div>
+                <input type="text"  name="motCles" id="field_motCles"  [(ngModel)]="motCles" placeholder="numéro ordonnance" style="width: 30%;"/>
+                
+                <button type="submit" class="btn btn-info btn-md" (click)="recherche()">
+                    <fa-icon [icon]="'search'"></fa-icon>
+                </button>
+            </div>
+        </div>
+    <br />
+    <br/>
+    <div class="table-responsive" *ngIf="ordonnances">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="personnePhysiqueId"><span>Nom Assuré</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="personnePhysiqueId"><span>Prénom Assuré</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="personnePhysiqueId"><span>Code Assuré</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="personnePhysiqueId"><span>INA</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="numero"><span>Numéro Ordonnance</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateDelivrance"><span>Date Délivrance</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let ord of ordonnances">
+                <td>{{ord.infosAssure?.nom}}</td>
+                <td>{{ord.infosAssure?.prenom}}</td>
+                <td>{{ord.infosAssure?.code}}</td>
+                <!-- <td><div class="retourChariot">{{ord.infosAssure.ina}}</div></td> -->
+                <td>{{ord.ordonnance?.numero}}</td>
+                <td>{{ord.ordonnance?.etat}}</td>
+                <td>{{ord.ordonnance?.dateDelivrance | date:'dd/MM/yyyy'}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+
+                        <button type="button"
+                            (click)="affichePdf(ord.ordonnance.id)"
+                            class="btn btn-outline-primary btn-sm">
+                            <i class="fa fa-print" aria-hidden="true"></i>
+                            <span class="d-none d-md-inline">Imprimer</span>
+                        </button>
+
+                        <button type="button"
+                            [routerLink]="['/ordonnance', ord.ordonnance.numero, 'traitement' ]"
+                            [disabled]="ord.ordonnance.etat == 'TRAITE' "
+                            class="btn btn-outline-info">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Traiter</span>
+                        </button>
+                        <button type="button"
+                                [routerLink]="['/ordonnance', ord.ordonnance.id, 'view' ]"
+                                class="btn btn-outline-secondary btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="ordonnances && ordonnances.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+{
+    "name": "EnrolUser",
+    "fields": [
+        {
+            "fieldName": "numeroEnrolement",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "dateEnrolement",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "userEnrolementId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "structureId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "numeroLecteurCarte",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "numeroLecteurEmpreinte",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "modeLecture",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "modeIdentification",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "typePiece",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "numeroPiece",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "dataObject",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "etat",
+            "fieldType": "String"
+        }
+    ],
+    "relationships": [],
+    "changelogDate": "20190527105139",
+    "entityTableName": "enrol_user",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

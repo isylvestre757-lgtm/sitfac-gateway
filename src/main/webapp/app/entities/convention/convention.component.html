@@ -1,0 +1,58 @@
+<div>
+    <h2 id="page-heading">
+        <span>Conventions</span>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="conventions">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+
+            <th jhiSortBy="denomination"><span> Dénomination</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateDebutPeriode"><span>Début Période</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateFinPeriode"><span>Fin Période</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="structureAssureurId"><span>Assureur  </span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- <tr *ngFor="let convention of conventions | slice: (page-1) * pageSize : (page-1) * pageSize + pageSize"> -->
+            <tr *ngFor="let convention of conventions">
+
+
+                <td>{{convention.denomination}}</td>
+                <td>
+                    <div *ngIf="convention.etat; else elseBlock">
+                        <span class="badge badge-success">ACTIVE </span>
+                    </div>
+                    <ng-template #elseBlock><span class="badge badge-secondary">INACTIVE </span></ng-template>
+                </td>
+                <td>{{convention.dateDebutPeriode | date:'dd/MM/yyyy'}}</td>
+                <td>{{convention.dateFinPeriode | date:'dd/MM/yyyy'}}</td>
+
+                 <td>{{convention.structureAssureur.libelle}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/convention', convention.id, 'view' ]"
+                                class="btn btn-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Details</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="conventions && conventions.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

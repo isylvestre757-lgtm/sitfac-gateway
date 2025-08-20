@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-detail-ordonnance-heading">Create or edit a Detail Ordonnance</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!detailOrdonnance.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="detailOrdonnance.id" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_ordonnance">Ordonnance</label>
+                    <select class="form-control" id="field_ordonnance" name="ordonnance" [(ngModel)]="detailOrdonnance.ordonnance" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="ordonnanceOption.id === detailOrdonnance.ordonnance?.id ? detailOrdonnance.ordonnance : ordonnanceOption" *ngFor="let ordonnanceOption of ordonnances; trackBy: trackOrdonnanceById">{{ordonnanceOption.id}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_factureIndividuel">Facture Individuel</label>
+                    <select class="form-control" id="field_factureIndividuel" name="factureIndividuel" [(ngModel)]="detailOrdonnance.factureIndividuel" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="factureIndividuelOption.id === detailOrdonnance.factureIndividuel?.id ? detailOrdonnance.factureIndividuel : factureIndividuelOption" *ngFor="let factureIndividuelOption of factureindividuels; trackBy: trackFactureIndividuelById">{{factureIndividuelOption.id}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

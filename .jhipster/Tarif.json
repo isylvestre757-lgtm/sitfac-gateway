@@ -1,0 +1,54 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "prestataire",
+            "otherEntityName": "prestataire",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "tarifMin",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "tarifMax",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "estFixe",
+            "fieldType": "Boolean"
+        },
+        {
+            "fieldName": "estUnitaire",
+            "fieldType": "Boolean"
+        },
+        {
+            "fieldName": "userInsertId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "userUpdateId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "dateInsert",
+            "fieldType": "Instant"
+        },
+        {
+            "fieldName": "dateLasteUpdate",
+            "fieldType": "Instant"
+        }
+    ],
+    "changelogDate": "20191114154032",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "tarif",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

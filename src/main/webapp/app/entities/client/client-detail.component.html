@@ -1,0 +1,85 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="client">
+            <h2><span>Client</span> {{client.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <!-- <dt><span>Nom</span></dt>
+                <dd>
+                    <span>{{client.nom}}</span>
+                </dd>
+                <dt><span>Prenom</span></dt>
+                <dd>
+                    <span>{{client.prenom}}</span>
+                </dd>
+                <dt><span>Telephone</span></dt>
+                <dd>
+                    <span>{{client.telephone}}</span>
+                </dd>
+                <dt><span>Email</span></dt>
+                <dd>
+                    <span>{{client.email}}</span>
+                </dd>
+                <dt><span>Adresse</span></dt>
+                <dd>
+                    <span>{{client.adresse}}</span>
+                </dd>
+                <dt><span>Profession</span></dt>
+                <dd>
+                    <span>{{client.profession}}</span>
+                </dd>
+                <dt><span>Personne Physique Id</span></dt>
+                <dd>
+                    <span>{{client.personnePhysiqueId}}</span>
+                </dd>
+                <dt><span>Prestataire Id</span></dt>
+                <dd>
+                    <span>{{client.prestataireId}}</span>
+                </dd>
+                <dt><span>Type Beneficiaire Id</span></dt>
+                <dd>
+                    <span>{{client.typeBeneficiaireId}}</span>
+                </dd>
+                <dt><span>User Id Insert</span></dt>
+                <dd>
+                    <span>{{client.userIdInsert}}</span>
+                </dd>
+                <dt><span>Date Insert</span></dt>
+                <dd>
+                    <span>{{client.dateInsert}}</span>
+                </dd>
+                <dt><span>User Id Update</span></dt>
+                <dd>
+                    <span>{{client.userIdUpdate}}</span>
+                </dd>
+                <dt><span>Last Date Update</span></dt>
+                <dd>
+                    <span>{{client.lastDateUpdate}}</span>
+                </dd>
+                <dt><span>Numero</span></dt>
+                <dd>
+                    <span>{{client.numero}}</span>
+                </dd>
+                <dt><span>Type Client</span></dt>
+                <dd>
+                    <div *ngIf="client.typeClient">
+                        <a [routerLink]="['/type-client', client.typeClient?.id, 'view']">{{client.typeClient?.id}}</a>
+                    </div>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/client', client.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

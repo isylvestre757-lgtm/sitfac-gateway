@@ -1,0 +1,69 @@
+<ngx-spinner
+  bdColor="rgba(51,51,51,0.8)"
+  size="medium"
+  color="#fff"
+  type="ball-scale-multiple"
+>
+  <p style="font-size: 20px; color: white">Connexion...</p>
+</ngx-spinner>
+<br/><br/>
+<div class="container" style="border:1px solid #D8DEE0;  padding: 20px; margin-bottom: 30px">   
+
+    <div class="" >
+                    
+        <div class="row justify-content-center" >
+        <div class="col-md-5">
+        <div style="text-align:center;min-height:10%;">
+            <h4 class="modal-title">Connexion</h4>
+        </div>
+        <div class="body">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="alert alert-danger" *ngIf="authenticationError">
+                        <strong>Échec de la connexion!</strong> Veuillez vérifier vos informations d'identification et réessayer.
+                    </div>
+                    <div class="alert alert-danger" *ngIf="applicationAutorizationError">
+                        <strong>Échec de la connexion!</strong> Vous n'etes pas habilité à vous connecter sur cette application.
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <form class="form" role="form" (ngSubmit)="login()">
+                        <div class="form-group">
+                            <label class="username-label" for="username">Identifiant</label>
+                            <input type="text" class="form-control" name="username" id="username" placeholder="Votre identifiant"
+                            [(ngModel)]="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Votre mot de passe"
+                                    [(ngModel)]="password">
+                        </div>
+                        <div class="form-check">
+                            <label class="form-check-label" for="rememberMe">
+                                <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe" [(ngModel)]="rememberMe" checked>
+                                <span>Se souvenir</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </form>
+                    <p></p>
+                    <div class="alert alert-warning">
+                        <a class="alert-link" (click)="requestResetPassword()">Mot de passe oublié ?</a>
+                    </div>
+                    <!-- <div class="alert alert-warning">
+                        <span>You don't have an account yet?</span>
+                        <a class="alert-link" (click)="register()">Register a new account</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-7" >
+            <img class="align-middle" src="../../content/images/cmu-accueil-3.png"  width="80%" height="80%" />
+        </div>
+        </div>
+    </div>
+</div>
+<br/><br/>
+
+<script src="connexion.service.ts"></script>

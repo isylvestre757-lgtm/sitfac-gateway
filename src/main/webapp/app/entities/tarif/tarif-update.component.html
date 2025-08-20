@@ -1,0 +1,80 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-tarif-heading">Modifier ce Tarif: <b>{{tarif.prestation?.libelle}}</b></h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <jhi-alert></jhi-alert>
+                <!-- <div class="form-group" [hidden]="!tarif.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="tarif.id" readonly />
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tarifMin">Tarif Min</label>
+                    <input type="number" class="form-control" name="tarifMin" id="field_tarifMin"
+                        [(ngModel)]="tarif.tarifMin" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_tarifMax">Tarif Max</label>
+                    <input type="number" class="form-control" name="tarifMax" id="field_tarifMax"
+                        [(ngModel)]="tarif.tarifMax" readonly/>
+                </div>
+                <div class="form-group">
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" name="estFixe" id="field_estFixe"
+                        [(ngModel)]="tarif.estFixe" />
+                        <label class="custom-control-label"  for="field_estFixe">Est Fixe</label>
+                    </div> 
+                </div>
+                <div class="form-group">
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" name="estUnitaire" id="field_estUnitaire"
+                            [(ngModel)]="tarif.estUnitaire" />
+                        <label class="custom-control-label" for="field_estUnitaire">Est Unitaire</label>
+                    </div>
+                </div>
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_userInsertId">User Insert Id</label>
+                    <input type="number" class="form-control" name="userInsertId" id="field_userInsertId"
+                        [(ngModel)]="tarif.userInsertId" />
+                </div> -->
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_userUpdateId">User Update Id</label>
+                    <input type="number" class="form-control" name="userUpdateId" id="field_userUpdateId"
+                        [(ngModel)]="tarif.userUpdateId" />
+                </div> -->
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_dateInsert">Date Insert</label>
+                    <div class="d-flex">
+                        <input id="field_dateInsert" type="datetime-local" class="form-control" name="dateInsert" [(ngModel)]="dateInsert" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div> -->
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_dateLasteUpdate">Date Laste Update</label>
+                    <div class="d-flex">
+                        <input id="field_dateLasteUpdate" type="datetime-local" class="form-control" name="dateLasteUpdate" [(ngModel)]="dateLasteUpdate" placeholder="YYYY-MM-DD HH:mm"
+                        />
+                    </div>
+                </div> -->
+
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_prestataire">Prestataire</label>
+                    <select class="form-control" id="field_prestataire" name="prestataire" [(ngModel)]="tarif.prestataire" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="prestataireOption.id === tarif.prestataire?.id ? tarif.prestataire : prestataireOption" *ngFor="let prestataireOption of prestataires; trackBy: trackPrestataireById">{{prestataireOption.id}}</option>
+                    </select>
+                </div> -->
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

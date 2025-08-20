@@ -1,0 +1,27 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "factureIndividuel",
+            "otherEntityName": "factureIndividuel",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        },
+        {
+            "relationshipName": "pathologie",
+            "otherEntityName": "pathologie",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id"
+        }
+    ],
+    "fields": [],
+    "changelogDate": "20190529160735",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "factureindividuelle_pathologie",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

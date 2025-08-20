@@ -1,0 +1,79 @@
+<div>
+    <h2 id="page-heading">
+        <span>Liste des Inventaires</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-inventaire" [routerLink]="['/inventaire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Faire un nouvel Inventaire
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="inventaires">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <!-- <th jhiSortBy="prestataireId"><span>Prestataire Id</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="produit.id"><span>Produit</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="description"><span>Description</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="nombre"><span>Nombre</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="referenceDebut"><span>Référence Début</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="referenceFin"><span>Référence Fin</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateEnregistrement"><span>Date Enregistrement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let inventaire of inventaires ;trackBy: trackId">
+                <!-- <td><a [routerLink]="['/inventaire', inventaire.id, 'view' ]">{{inventaire.id}}</a></td> -->
+                <!-- <td>{{inventaire.prestataireId}}</td> -->
+                <td>
+                    <!-- <div *ngIf="inventaire.produit">
+                        <a [routerLink]="['../produit', inventaire.produit?.id, 'view' ]" >{{inventaire.produit?.id}}</a>
+                    </div> -->
+                    {{inventaire.produit?.libelle}}
+                </td>
+                <td>{{inventaire.description}}</td>
+                <td class="text-right">{{inventaire.nombre?.toLocaleString('fr-FR')}}</td>
+                <td>{{inventaire.referenceDebut}}</td>
+                <td>{{inventaire.referenceFin}}</td>
+                <td>{{inventaire.dateEnregistrement | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/inventaire', inventaire.id, 'view' ]"
+                                class="btn btn-info btn-block">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <!-- <button type="submit"
+                                [routerLink]="['/inventaire', inventaire.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'inventaire/' + inventaire.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button> -->
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="inventaires && inventaires.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+<div class="modal-header viewPdf" style="background-color: white; margin: 30px;">
+
+    <table style="width: 100%; height: 100%; border: 1px solid white;" id="contentPrint" #contentPrint>
+        <tr>
+            <td width="30%" style="text-align: left;"><img src="../../../content/images/cmu-logo-republic.png" width="70%" /></td>
+            <td width="30%">&nbsp;</td>
+            <td width="30%" style="text-align: right;"> <img src="../../../content/images/sante.png" width="20%" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">&nbsp;</td>
+            <td rowspan="2" style="text-align: right; vertical-align:bottom;font-size:25px; font-weight: bolder; padding-top: 30px;">
+                &nbsp;FACTURE
+            </td>
+        </tr>
+        <tr style="text-align:left; font-size:12px; font-weight: bold;">
+            <td colspan="2">
+                Montant total: {{infosFacture.montantFacture?.toLocaleString('fr-FR')}}
+            </td>
+
+        </tr>
+        <tr style="font-size:12px; font-weight: bold;">
+            <td style="text-align:left;">
+                Part Assureur: {{infosFacture.tiersPayant?.toLocaleString('fr-FR')}}
+            </td>
+            <td colspan="2" style="text-align:right; border: 1px solid white; ">REF: {{infosFacture.numFacture}}</td>
+        </tr>
+        <tr style="text-align:left; font-size:12px; font-weight: bold;">
+            <td>
+                Part Patient: {{infosFacture.ticketModerateur?.toLocaleString('fr-FR')}}
+            </td>
+            <td colspan="2" style="text-align:right; ">DATE: {{infosFacture.dateFacture}}</td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+               <br/><br/>
+            </td>
+        </tr>
+        <tr style="border-top: 2px solid black; border-left: 2px solid black; border-right: 2px solid black; font-weight: bold;">
+            <td colspan="2">
+                Point de facturation : {{infosFacture.libelleStructure}}
+            </td>
+            <td>
+                Médecin :{{infosFacture.medecinTraitant}}
+            </td>
+        </tr>
+        <tr style="border-bottom: 2px solid black; border-left: 2px solid black; border-right: 2px solid black; font-weight: bold;">
+            <td colspan="2">
+                Agent de facturation : {{infosFacture.agentFacturation}}
+            </td>
+            <td>
+                Service : {{infosFacture.serviceTraitant}}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="border-bottom: 2px solid black; border-left: 2px solid black; border-right: 2px solid black; font-weight: bold;">
+                <table style="width: 100%; height: 100%; font-weight: bold;">
+                    <tr >
+                        <td rowspan="4" class="vercitalText"width="10%" style="border-right: 2px solid black;" >
+                            <span>Patient</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="45%" > Nom : {{infosFacture.nomAssure}} </td>
+                        <td> INA : {{infosFacture.inaAssure}} </td>
+                    </tr>
+                    <tr>
+                        <td width="45%" > Prénom : {{infosFacture.prenomAssure}} </td>
+                        <td> Code Asuré : {{infosFacture.codeAssure}} </td>
+                    </tr>
+                    <tr>
+                        <td width="45%" > CIN : {{infosFacture.pieceAssure}} </td>
+                        <td> Type de bénéficiaire : {{infosFacture.typeBeneficiaire}} </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="border-bottom: 2px solid black; border-left: 2px solid black; border-right: 2px solid black; font-weight: bold;">
+                <table style="width: 100%; height: 100%; font-weight: bold;">
+                    <tr >
+                        <td rowspan="4" class="vercitalText" width="10%" style="border-right: 2px solid black;" >
+                            <span>Assureur</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"> Assureur : {{infosFacture.structureAssurance}} </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"> Régime : {{infosFacture.regimeAssure}} </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"> Période couverture : {{infosFacture.periodeCouverture}} </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:25px; font-weight: bolder; padding-top: 25px;">
+                &nbsp;Détails
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <table style="width: 100%; border: 2px solid black;">
+                    <tr>
+                        <th>Prestation</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Taux couverture</th>
+                        <th>Montant total</th>
+                        <th>Part assureur</th>
+                        <th>Part client</th>
+                    </tr>
+                    <tr *ngFor="let fd of infosFacture.prestations" style="border-top:2px solid black;">
+                        <td>{{fd.prestation}}</td>
+                        <td>{{fd.montant?.toLocaleString('fr-FR')}}</td>
+                        <td>{{fd.qteNbreJour}}</td>
+                        <td>{{fd.tauxCouverture}}</td>
+                        <td>{{fd.montant?.toLocaleString('fr-FR')}}</td>
+                        <td>{{fd.partAssureur?.toLocaleString('fr-FR')}}</td>
+                        <td>{{fd.partClient?.toLocaleString('fr-FR')}}</td>
+                    </tr>
+                    
+
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="height: 150px;">
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="text-align: center; border-top: 2px solid black; font-weight: bolder;">
+                Agence de la Couverture Maladie Universelle (CMU) - Cité Keur Gorgui, Immeuble El Hadji Serigne Mérina Sylla, Dakar - Sénégal - Tél : (+221) 33 859 15 15
+            </td>
+        </tr>
+        
+
+
+    </table>
+
+    <!-- <button aria-label="Imprimer" data-dismiss="modal" type="button" (click)="downloadPDF()"><i class="fa fa-print" aria-hidden="true" placeholder="Imprimer" ></i>
+    </button> -->
+    <button aria-label="Close" data-dismiss="modal" class="close" type="button" (click)="close()"><span aria-hidden="true">x</span>
+    </button>
+
+</div>
+

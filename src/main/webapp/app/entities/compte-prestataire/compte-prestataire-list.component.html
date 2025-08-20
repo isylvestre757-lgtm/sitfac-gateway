@@ -1,0 +1,94 @@
+<div>
+    <h2 id="page-heading">
+        <span>Comptes users</span>
+  
+       <!--
+           <button type="submit"
+              (click)="previousState()"
+              class="btn btn-link float-right jh-create-entity create-personne">
+              <span>Retour vers la liste des utilisateurs</span>
+        </button>
+        --> 
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-personne" [routerLink]="['/compte-prestataire/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Ajouter une nouvelle Personne
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="personnes">
+        <table class="table table-striped">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+                  <th jhiSortBy="nom"><span>Prénom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="prenom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="login"><span>Login</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="role"><span>Role</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="dateCreation"><span>Date Création</span> <fa-icon [icon]="'sort'"></fa-icon></th>         
+                  <th jhiSortBy="dateFirstConnexion"><span>Date Première Connexion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="last_connexion"><span>Date Dernière Connexion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th jhiSortBy="actif"><span> Etat compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  <th></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let personne of personnes ;trackBy: trackId">
+              <td>{{personne.prenom}}</td>
+              <td>{{personne.nom}}</td>
+              <td>{{personne.login}}</td>               
+              <td>{{personne.role}}</td>
+              <td>{{personne.dateCreation | date:'dd/MM/yyyy HH:mm'}} </td>
+              <td>{{personne.dateFirstConnexion | date:'dd/MM/yyyy HH:mm'}} </td>
+              <td>{{personne.last_connexion | date:'dd/MM/yyyy HH:mm'}}  </td>
+             
+              <td>
+                    <jhi-boolean
+                    [value]="personne.actif "
+                    textTrue="Activé"
+                    textFalse="Désactivé">
+                    </jhi-boolean>
+              </td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/compte-user', personne.idUser, 'addUser' ]"
+                                class="btn btn-outline-primary btn-sm">
+                            <fa-icon [icon]="'user-plus'"></fa-icon>
+                            <span class="d-none d-md-inline">Créer compte</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/compte-user', personne.idUser, 'view' ]"
+                                class="btn btn-outline-info btn-sm">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détail</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/compte-prestataire', personne.idUser, 'edit']"
+                                class="btn btn-outline-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                (click)="deletePersonne(personne)"
+                                class="btn btn-outline-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="personnes && personnes.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="queryCount" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+  </div>
+  

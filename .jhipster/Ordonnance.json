@@ -1,0 +1,31 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [],
+    "fields": [
+        {
+            "fieldName": "personnePhysiqueId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "numero",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "etat",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "dateDelivrance",
+            "fieldType": "LocalDate"
+        }
+    ],
+    "changelogDate": "20190522122706",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "ordonnance",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

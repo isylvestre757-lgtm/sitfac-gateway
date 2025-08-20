@@ -1,0 +1,37 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="detailOrdonnancePresta">
+            <h2><span>Detail Ordonnance Presta</span> {{detailOrdonnancePresta.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Prestation Id</span></dt>
+                <dd>
+                    <span>{{detailOrdonnancePresta.prestationId}}</span>
+                </dd>
+                <dt><span>Montant</span></dt>
+                <dd>
+                    <span>{{detailOrdonnancePresta.montant}}</span>
+                </dd>
+                <dt><span>Ordonnance</span></dt>
+                <dd>
+                    <div *ngIf="detailOrdonnancePresta.ordonnance.id">
+                        <a [routerLink]="['/ordonnance', detailOrdonnancePresta.ordonnance.id, 'view']">{{detailOrdonnancePresta.ordonnance.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/detail-ordonnance-presta', detailOrdonnancePresta.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

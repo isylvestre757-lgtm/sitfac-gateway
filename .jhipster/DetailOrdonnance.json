@@ -1,0 +1,30 @@
+{
+    "name": "DetailOrdonnance",
+    "fields": [],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "ordonnance",
+            "otherEntityName": "ordonnance",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "detailOrdonnance"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "factureIndividuel",
+            "otherEntityName": "factureIndividuel",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "detailOrdonnance"
+        }
+    ],
+    "changelogDate": "20190522122707",
+    "entityTableName": "detail_ordonnance",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

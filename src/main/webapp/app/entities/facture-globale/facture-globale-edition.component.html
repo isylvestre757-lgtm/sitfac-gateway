@@ -1,0 +1,114 @@
+
+<div> 
+    <h2 id="page-heading">
+        <span>Edition de la facture globale</span>
+    </h2>                 
+    <div class="row">                                                            
+        <div class="col-md-6">
+            <h4>Période</h4>
+            <div class="input-group mb-4">
+                <div class="input-group-prepend">
+                <span class="input-group-text">Date début</span>
+                </div>
+                <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" required/>
+                                                        
+                <div class="input-group-append">
+                    <span class="input-group-text">Date fin</span>
+                </div>
+                <input type="date" class="form-control" name="end" [(ngModel)]="toDate"  required/>
+            </div>    
+        </div>
+        <div class="col-md-3">
+            <h4>Sélectionner</h4>
+            <div class="input-group mb-4">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Type facture</span>
+                </div>
+                <select class="form-control" id="field_typeFacture" name="typeFacture" [(ngModel)]="typeFacture" required>
+                    <option value="GROUPE" >Par Assureur</option>
+                    <option value="ECLATE">Par type béneficiaire</option>
+                    
+                </select> 
+            </div>      
+        </div>
+        <div class="col-md-2">
+            <h4>Factures globales</h4>
+            <button type="submit" class="btn btn-info btn-md" (click)="showFactureGlobale()"  [disabled]="typeFacture==null">
+                <fa-icon [icon]="'list'"></fa-icon>
+                <span class="d-none d-md-inline">Rechercher</span>
+            </button>
+        </div>
+    </div>
+
+    <jhi-alert></jhi-alert>
+    <br/>
+    <ngx-spinner
+    bdColor="rgba(51,51,51,0.8)"
+    size="medium"
+    color="#fff"
+    type="ball-scale-multiple"
+    >
+    <p style="font-size: 20px; color: white">Génération facture globale en cours...</p>
+    </ngx-spinner>
+    <br/><br/>
+    <div class="table-responsive" >
+        <table class="table table-striped">
+            <thead>
+                <tr>           
+                    <th > <span> Assureur </span></th>               
+                    <th > <span>Type facture </span> </th>
+                    <th > <span>Période </span> </th>
+                    <th > <span>Nombre fact indiv </span> </th>
+                    <th > <span>Nombre patient </span> </th>
+                    <th > <span>Montant total </span> </th>
+                    <th > <span>Tiers payant</span> </th>
+                    <th > <span>Ticket modérateur</span> </th>
+                    <th> Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let factureGlobale of listFactureGlobales">              
+                    <td>{{factureGlobale.assureur.structure?.libelle}}</td>                 
+                    <td *ngIf="factureGlobale.typeBeneficiaire?.libelle">{{factureGlobale.typeBeneficiaire?.libelle}} </td>
+                    <td *ngIf="factureGlobale.typeBeneficiaire?.libelle===null">NAN </td>     
+                    <td>{{factureGlobale.dateDebut | date:'dd/MM/yyyy'}} - {{factureGlobale.dateFin | date:'dd/MM/yyyy'}}</td>
+                    <td class="text-right">{{factureGlobale.nbrFacturesIndiv}} </td>   
+                    <td class="text-right">{{factureGlobale.nbrPatient}} </td>   
+                    <!-- <td>{{factureGlobale.montant|currency:"XOF":"symbol"}}</td> -->
+                    <td class="text-right">{{factureGlobale.montant?.toLocaleString('fr-FR')}}</td>   
+                    <!-- <td class="text-right">{{factureGlobale.tiersPayant|currency:"XOF":"symbol"}}</td>        -->
+                    <td class="text-right">{{factureGlobale.tiersPayant?.toLocaleString('fr-FR')}}</td>
+                    <!-- <td class="text-right">{{factureGlobale.ticketModerateur|currency:"XOF":"symbol"}}</td>   -->
+                    <td class="text-right">{{factureGlobale.ticketModerateur?.toLocaleString('fr-FR')}}</td>
+                    <td class="text-right">
+                        <div class="btn-group flex-btn-group-container">
+                            <button type="submit"
+                                    (click)="openConfirmGeneration(factureGlobale)"                                 
+                                    class="btn btn-warning btn-sm">
+                                <fa-icon [icon]="'eye'"></fa-icon>
+                                <span class="d-none d-md-inline">Générer</span>
+                            </button>  
+                        </div>
+                    </td>
+                </tr>
+                <tr> 
+                    <td colspan="3">  
+                        <div class="input-group mb-4">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                <label> <h3 style="font-size: x-large; color: brown"> Montant total (CFA) : </h3> </label>  
+                                </span>
+                            </div>
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <h5><a><label class="form-control-label">{{montantTotal}}</label></a></h5>  </span>  
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+  

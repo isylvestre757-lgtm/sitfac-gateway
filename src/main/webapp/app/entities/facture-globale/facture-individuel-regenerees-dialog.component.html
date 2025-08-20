@@ -1,0 +1,59 @@
+<div class="modal-xl">
+    
+
+    <div class="modal-header">
+        <h4 class="modal-title" style="font-weight: bold;">Résultat de la recherche</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                (click)="clear()">&times;</button>
+    </div>
+
+    <!-- <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+        </div>
+    </div> -->
+
+    <div class="modal-body">
+        <!-- <jhi-alert-error></jhi-alert-error> -->
+        <p id="jhi-delete-factureIndividuel-heading" style="font-weight: bolder; font-size: 15px; color: brown; text-align: center;">
+            Liste des factures individuelles regénérées
+            <br>
+        </p>
+        <div class="table-responsive" *ngIf="factureIndividuels">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th ><span>Numéro</span> </th>
+                        <th ><span>Montant</span> </th>
+                        <th ><span>Ticket Modérateur</span> </th>
+                        <th ><span>Tiers Payant</span> </th>
+                        <th ><span>INA</span> </th>
+                        <th ><span>Code Assuré</span> </th>
+                        <th><span>Assuré</span> </th>                    
+                        <th ><span>Service Traitant</span> </th>
+                        <!-- <th ><span>Assureur</span> </th> -->
+                        <th ><span>Nature Facture</span> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let fd of factureIndividuels" (click)="selectFactureIndividuelle(fd)">
+                        <td>{{fd.numero}}</td>
+                        <td class="text-right">{{fd.montant?.toLocaleString('fr-FR')}}</td>
+                        <td class="text-right">{{fd.ticketModerateur?.toLocaleString('fr-FR')}}</td>
+                        <td class="text-right">{{fd.tiersPayant?.toLocaleString('fr-FR')}}</td>
+                        <td>{{fd.personnePhysique?.immatriculation}}</td>
+                        <td>{{fd.adhesion?.codeAssure}}</td>                   
+                        <td>{{fd.personnePhysique?.nom}} {{fd.personnePhysique?.prenom}}</td> 
+                        <td>{{fd.serviceTraitant}}</td>                   
+                        <!-- <td>{{fd.assureur.structure?.libelle}}</td> -->
+                        <td>{{fd.natureFacture}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    
+    </div>
+
+    <div class="modal-footer">
+        <span style="text-align: right;">Nombre d'enregistrements trouvés : 0{{factureIndividuels.length}}</span>
+    </div>
+</div>

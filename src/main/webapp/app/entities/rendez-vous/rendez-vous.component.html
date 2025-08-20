@@ -1,0 +1,99 @@
+<div>
+    <h2 id="page-heading">
+        <span>Rendez Vous</span>
+        <!-- <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-rendez-vous" [routerLink]="['/rendez-vous/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Create new Rendez Vous
+            </span>
+        </button> -->
+    </h2>
+    <jhi-alert></jhi-alert>
+    <div>
+        <h4>Recherche</h4>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">Date début</span>
+            </div>
+            <input type="date" class="form-control" name="start" [(ngModel)]="dateDebut" required/>
+                                             
+            <div class="input-group-append">
+                <span class="input-group-text">Date fin</span>
+            </div>
+            <input type="date" class="form-control" name="end" [(ngModel)]="dateFin" required/>
+
+            <div class="input-group-append">
+                <span class="input-group-text">Mot clés</span>
+            </div>
+            <input type="text"  name="motCles" id="field_motCles"  [(ngModel)]="motCles" placeholder="Code assuré" style="width: 30%;"/>
+            
+            <button type="submit" class="btn btn-info btn-md" (click)="recherche()">
+                <fa-icon [icon]="'search'"></fa-icon>
+            </button>
+        </div>
+    </div>
+    <br/>
+    <div class="table-responsive" *ngIf="rendezVous">
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="specialityCode"><span>Specialité</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="serviceCode"><span>Service</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <!-- <th jhiSortBy="recipientCode"><span>Recipient Code</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+            <th jhiSortBy="insuredCode"><span>Assureur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="beneficiaireCode"><span>Code Assuré</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="preferredDay"><span>Date RV</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="preferredMoment"><span>Moment</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="startTime"><span>Heure début</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="finishTime"><span>Heure Fin</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="status"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let rendezVous of rendezVous ;trackBy: trackId">
+                <td>{{rendezVous.code}}</td>
+                <td>{{rendezVous.specialityCode}}</td>
+                <td>{{rendezVous.serviceCode}}</td>
+                <!-- <td>{{rendezVous.recipientCode}}</td> -->
+                <td>{{rendezVous.insuredCode}}</td>
+                <td>{{rendezVous.beneficiaireCode}}</td>
+                <td>{{rendezVous.preferredDay | date:'mediumDate'}}</td>
+                <td>{{rendezVous.preferredMoment}}</td>
+                <td>{{rendezVous.startTime}}</td>
+                <td>{{rendezVous.finishTime}}</td>
+                <td *ngIf="rendezVous.status === 1">Confirmer</td>
+                <td *ngIf="rendezVous.status === 0">Rejeter</td>
+                <td *ngIf="rendezVous.status === 2">Générer</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button 
+                                type="button"
+                                (click)="updateRendezVous(rendezVous,1)"
+                                [disabled]="rendezVous.status===1 || rendezVous.status===0"
+                                class="btn btn-outline-success fa fa-save largeur_btn">
+                            <span class="d-none d-md-inline">Confirmer</span>
+                        </button>
+                        <button 
+                                type="button"
+                                (click)="updateRendezVous(rendezVous,0)"
+                                [disabled]="rendezVous.status===1 || rendezVous.status===0"
+                                class="btn btn-outline-danger fa fa-remove largeur_btn">
+                            <span class="d-none d-md-inline">Rejeter</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="rendezVous && rendezVous.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

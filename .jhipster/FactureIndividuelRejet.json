@@ -1,0 +1,40 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipName": "factureIndividuel",
+            "otherEntityName": "factureIndividuel",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": true,
+            "otherEntityRelationshipName": "factureIndividuelRejet"
+        },
+        {
+            "relationshipName": "motifRejetFacture",
+            "otherEntityName": "motifRejetFacture",
+            "relationshipType": "many-to-one",
+            "otherEntityField": "id",
+            "otherEntityRelationshipNameUndefined": true,
+            "otherEntityRelationshipName": "factureIndividuelRejet"
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "commentaire",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "dateRejet",
+            "fieldType": "LocalDate"
+        }
+    ],
+    "changelogDate": "20190718185854",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "facture_individuel_rejet",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

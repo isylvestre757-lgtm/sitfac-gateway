@@ -1,0 +1,44 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "factureIndividuel",
+            "otherEntityName": "factureIndividuel",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "detailFactureIndivPresta",
+            "otherEntityRelationshipNameUndefined": false
+        }
+    ],
+    "fields": [
+        {
+            "fieldName": "montant",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "quantite",
+            "fieldType": "Integer"
+        },
+        {
+            "fieldName": "mesure",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "tauxCouverture",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "prestationId",
+            "fieldType": "Long"
+        }
+    ],
+    "changelogDate": "20190522122705",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "detail_facture_indiv_presta",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

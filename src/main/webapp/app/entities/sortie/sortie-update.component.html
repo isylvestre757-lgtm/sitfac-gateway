@@ -1,0 +1,97 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-sortie-heading">Sortie Produit</h2>
+            <div>
+                <jhi-alert></jhi-alert>
+                <!-- <div class="form-group" [hidden]="!sortie.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="sortie.id" readonly />
+                </div> -->
+                <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_dateSortie">Date Sortie</label>
+                    <div class="input-group">
+                        <input id="field_dateSortie" type="text" class="form-control" name="dateSortie" ngbDatepicker
+                            #dateSortieDp="ngbDatepicker" [(ngModel)]="sortie.dateSortie" />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateSortieDp.toggle()">
+                                <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                        </span>
+                    </div>
+                </div> -->
+                <div class="form-group">
+                    <label class="form-control-label" for="field_produit">Produit</label>
+                    <select class="form-control" id="field_produit" name="produit" [(ngModel)]="sortie.produit"
+                        (change)="getProduit(sortie.produit)" required>
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="produitOption.id === sortie.produit?.id ? sortie.produit : produitOption"
+                            *ngFor="let produitOption of produits; trackBy: trackProduitById">{{produitOption.libelle}}
+                        </option>
+                    </select>
+                    <div *ngIf="quantiteStock || quantiteStock == 0">
+                        <small class="form-text text-danger">
+                            La quantité restante de ce produit est: <h5>{{quantiteStock?.toLocaleString('fr-FR')}}</h5>
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-control-label" for="field_quantite">Quantité</label>
+                    <div class="input-group mb-3">
+                        <input type="number" class="form-control" id="quantite" name="field_quantite"
+                            [(ngModel)]="sortie.quantite" required />
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary" type="button"
+                                (click)="getQuantite(sortie.quantite)" [hidden]="!estIdentifiable" required>OK</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" [hidden]="estIdentifiable">
+                    <label for="id">Motif</label>
+                    <input type="text" class="form-control" id="motif" name="motif" [(ngModel)]="sortie.motifSortie"
+                         />
+                </div>
+                <!-- <div class="form-group" [hidden]="estIdentifiable">
+                    <label class="form-control-label" for="field_referenceProduit">Reference Produit </label>
+                    <input type="text" class="form-control" name="field_referenceProduit"
+                        [(ngModel)]="sortie.referenceProduit" required>
+                </div> -->
+            </div>
+            <br />
+            <div class="table-responsive hauteur" *ngIf="detailentrees">
+                <!-- <div *ngFor="let sortieDetailEntreesOption of sortieDetailEntrees"> -->
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Numéro</th>
+                                <th>Produit</th>
+                                <th>Référence</th>
+                                <th>Motif</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let detailEntreesOption of detailentrees; let index = index; ">
+                                <td>{{detailEntreesOption.numeroEntree}} </td>
+                                <td>{{detailEntreesOption.entree?.produit?.libelle}}</td>
+                                <td><input type="text" id="reference" name="reference" [(ngModel)]="detailEntreesOption.reference"  ></td>
+                                <td><input type="text" id="motif2" name="motif2" [(ngModel)]="detailEntreesOption.motifDetailSortie"  ></td> 
+                            </tr>
+                        </tbody>
+                    </table>
+                <!-- </div> -->
+            </div>
+            <br />
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving"
+                    class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

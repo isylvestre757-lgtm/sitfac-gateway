@@ -1,0 +1,28 @@
+{
+    "name": "Produit",
+    "fields": [
+        {
+            "fieldName": "estIdentifiable",
+            "fieldType": "Boolean"
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "otherEntityName": "categorie",
+            "otherEntityRelationshipName": "produit",
+            "relationshipName": "categorie",
+            "otherEntityField": "id"
+        }
+    ],
+    "changelogDate": "20190606163038",
+    "entityTableName": "produit",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

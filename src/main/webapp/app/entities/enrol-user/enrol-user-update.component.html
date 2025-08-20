@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-enrol-user-heading">Create or edit a Enrol User</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!enrolUser.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="enrolUser.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_numeroEnrolement">Numero Enrolement</label>
+                    <input type="text" class="form-control" name="numeroEnrolement" id="field_numeroEnrolement"
+                        [(ngModel)]="enrolUser.numeroEnrolement" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dateEnrolement">Date Enrolement</label>
+                    <div class="input-group">
+                        <input id="field_dateEnrolement" type="text" class="form-control" name="dateEnrolement" ngbDatepicker  #dateEnrolementDp="ngbDatepicker" [(ngModel)]="enrolUser.dateEnrolement"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateEnrolementDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_userEnrolementId">User Enrolement Id</label>
+                    <input type="number" class="form-control" name="userEnrolementId" id="field_userEnrolementId"
+                        [(ngModel)]="enrolUser.userEnrolementId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_structureId">Structure Id</label>
+                    <input type="number" class="form-control" name="structureId" id="field_structureId"
+                        [(ngModel)]="enrolUser.structureId" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_numeroLecteurCarte">Numero Lecteur Carte</label>
+                    <input type="text" class="form-control" name="numeroLecteurCarte" id="field_numeroLecteurCarte"
+                        [(ngModel)]="enrolUser.numeroLecteurCarte" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_numeroLecteurEmpreinte">Numero Lecteur Empreinte</label>
+                    <input type="text" class="form-control" name="numeroLecteurEmpreinte" id="field_numeroLecteurEmpreinte"
+                        [(ngModel)]="enrolUser.numeroLecteurEmpreinte" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_modeLecture">Mode Lecture</label>
+                    <input type="text" class="form-control" name="modeLecture" id="field_modeLecture"
+                        [(ngModel)]="enrolUser.modeLecture" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_modeIdentification">Mode Identification</label>
+                    <input type="text" class="form-control" name="modeIdentification" id="field_modeIdentification"
+                        [(ngModel)]="enrolUser.modeIdentification" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_typePiece">Type Piece</label>
+                    <input type="text" class="form-control" name="typePiece" id="field_typePiece"
+                        [(ngModel)]="enrolUser.typePiece" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_numeroPiece">Numero Piece</label>
+                    <input type="text" class="form-control" name="numeroPiece" id="field_numeroPiece"
+                        [(ngModel)]="enrolUser.numeroPiece" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_dataObject">Data Object</label>
+                    <input type="text" class="form-control" name="dataObject" id="field_dataObject"
+                        [(ngModel)]="enrolUser.dataObject" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_etat">Etat</label>
+                    <input type="text" class="form-control" name="etat" id="field_etat"
+                        [(ngModel)]="enrolUser.etat" />
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="enrolUser">
+            <h2><span>Enrol User</span> {{enrolUser.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Numero Enrolement</span></dt>
+                <dd>
+                    <span>{{enrolUser.numeroEnrolement}}</span>
+                </dd>
+                <dt><span>Date Enrolement</span></dt>
+                <dd>
+                    <span>{{enrolUser.dateEnrolement}}</span>
+                </dd>
+                <dt><span>User Enrolement Id</span></dt>
+                <dd>
+                    <span>{{enrolUser.userEnrolementId}}</span>
+                </dd>
+                <dt><span>Structure Id</span></dt>
+                <dd>
+                    <span>{{enrolUser.structureId}}</span>
+                </dd>
+                <dt><span>Numero Lecteur Carte</span></dt>
+                <dd>
+                    <span>{{enrolUser.numeroLecteurCarte}}</span>
+                </dd>
+                <dt><span>Numero Lecteur Empreinte</span></dt>
+                <dd>
+                    <span>{{enrolUser.numeroLecteurEmpreinte}}</span>
+                </dd>
+                <dt><span>Mode Lecture</span></dt>
+                <dd>
+                    <span>{{enrolUser.modeLecture}}</span>
+                </dd>
+                <dt><span>Mode Identification</span></dt>
+                <dd>
+                    <span>{{enrolUser.modeIdentification}}</span>
+                </dd>
+                <dt><span>Type Piece</span></dt>
+                <dd>
+                    <span>{{enrolUser.typePiece}}</span>
+                </dd>
+                <dt><span>Numero Piece</span></dt>
+                <dd>
+                    <span>{{enrolUser.numeroPiece}}</span>
+                </dd>
+                <dt><span>Data Object</span></dt>
+                <dd>
+                    <span>{{enrolUser.dataObject}}</span>
+                </dd>
+                <dt><span>Etat</span></dt>
+                <dd>
+                    <span>{{enrolUser.etat}}</span>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/enrol-user', enrolUser.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>

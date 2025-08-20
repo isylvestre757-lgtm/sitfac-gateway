@@ -1,0 +1,135 @@
+{
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "relationships": [],
+    "fields": [
+        {
+            "fieldName": "code",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "numero",
+            "fieldType": "String",
+            "fieldValidateRules": [
+                "required"
+            ]
+        },
+        {
+            "fieldName": "insertDate",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "updateDate",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "insertUserId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "updateUserId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "version",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "etat",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "modeIdentification",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "typePiece",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "nimeroPiece",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "dateEmission",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "dateReception",
+            "fieldType": "LocalDate"
+        },
+        {
+            "fieldName": "montant",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "personnePhysiqueId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "prestataireId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "pointPrestationId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "assureurId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "serviceId",
+            "fieldType": "Long"
+        },
+        {
+            "fieldName": "accompagnantNom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantPrenom",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantCni",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantRelation",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "accompagnantTel",
+            "fieldType": "String",
+            "fieldValidateRules": []
+        },
+        {
+            "fieldName": "serviceTraitant",
+            "fieldType": "String"
+        },
+        {
+            "fieldName": "ticketModerateur",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "tiersPayant",
+            "fieldType": "Double"
+        },
+        {
+            "fieldName": "natureFacture",
+            "fieldType": "NatureFacture",
+            "fieldValues": "MEDICAMENT,PRESTATION"
+        }
+    ],
+    "changelogDate": "20190522122709",
+    "dto": "no",
+    "searchEngine": false,
+    "service": "no",
+    "entityTableName": "facture_individuel",
+    "databaseType": "sql",
+    "jpaMetamodelFiltering": false,
+    "pagination": "pagination"
+}

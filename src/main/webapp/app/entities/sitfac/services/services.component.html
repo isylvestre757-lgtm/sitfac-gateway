@@ -1,0 +1,79 @@
+<div>
+    <h2 id="page-heading">
+        <span>Services</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-services" [routerLink]="['/services/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+                Créer un Service
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="services">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="input-group" id="adv-search">
+                    <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="Code, libellé" />
+                    <div class="input-group-btn">
+                        <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="date_creation"><span>Date Création</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let services of services ;trackBy: trackId">
+                <td>{{services.code}}</td>
+                <td>{{services.libelle}}</td>
+                <td>{{services.etat}}</td>
+                <td>{{services.date_creation | date:'medium'}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/services', services.id, 'view' ]"
+                                class="btn btn-outline-info"
+                                title="Détails Services">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/services', services.id, 'edit']"
+                                class="btn btn-outline-primary btn-sm"
+                                title="Modifier Services">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', 'services', { outlets: { popup: services.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-outline-danger btn-sm"
+                                title="Supprimer Services">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="services && services.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+<div>
+    <h2 id="page-heading">
+        <span>Prestataire Soins</span>
+        <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-prestataire-soins" [routerLink]="['/prestataire-soins/new']">
+            <fa-icon [icon]="'plus'"></fa-icon>
+            <span >
+            Créer un nouveau prestataire de soins
+            </span>
+        </button>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <br/>
+    <div class="table-responsive" *ngIf="prestataireSoins">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="input-group" id="adv-search">
+                    <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="Nom, prénom, adresse, téléphone, pièce" />
+                    <div class="input-group-btn">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <table class="table table-striped">
+            <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th jhiSortBy="nom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="prenom"><span>Prénom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="sexe"><span>Sexe</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="adresse"><span>Adresse</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="telephone"><span>Téléphone</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateNaissance"><span>Date Naissance</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="email"><span>Email</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="typePiece"><span>Type Pièce</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="piece"><span>Pièce</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="specialite"><span>Spécialité</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let prestataireSoins of prestataireSoins ;trackBy: trackId">
+                <td>{{prestataireSoins.nom}}</td>
+                <td>{{prestataireSoins.prenom}}</td>
+                <td>{{prestataireSoins.sexe}}</td>
+                <td>{{prestataireSoins.adresse}}</td>
+                <td>{{prestataireSoins.telephone}}</td>
+                <td>{{prestataireSoins.dateNaissance | date:'mediumDate'}}</td>
+                <td>{{prestataireSoins.email}}</td>
+                <td>{{prestataireSoins.typePiece}}</td>
+                <td>{{prestataireSoins.piece}}</td>
+                <td>{{prestataireSoins.etat}}</td>
+                <td>{{prestataireSoins.specialite}}</td>
+                <td class="text-right">
+                    <div class="btn-group flex-btn-group-container">
+                        <button type="submit"
+                                [routerLink]="['/prestataire-soins', prestataireSoins.id, 'view' ]"
+                                class="btn btn-outline-info btn-sm"
+                                title="Détails Prestataire Soins">
+                            <fa-icon [icon]="'eye'"></fa-icon>
+                            <span class="d-none d-md-inline">Détails</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/prestataire-soins', prestataireSoins.id, 'edit']"
+                                class="btn btn-outline-primary btn-sm"
+                                title="Modifier Prestataire Soins">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', 'prestataire-soins', { outlets: { popup: prestataireSoins.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-outline-danger btn-sm"
+                                title="Supprimer Prestataire Soins">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="prestataireSoins && prestataireSoins.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div>
+</div>

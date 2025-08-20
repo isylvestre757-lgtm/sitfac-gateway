@@ -1,0 +1,60 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="sortie">
+            <h2><span>Visualisation de la Sortie</span><!--  {{sortie.id}}--></h2> 
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Date de Sortie</span></dt>
+                <dd>
+                    <span>{{sortie.dateSortie | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                </dd>
+                <!-- <dt><span>User Insert</span></dt>
+                <dd>
+                    <span>{{sortie.userInsert}}</span>
+                </dd> -->
+                <!-- <dt><span>Reference Produit</span></dt>
+                <dd>
+                    <span>{{sortie.referenceProduit}}</span>
+                </dd> -->
+                <dt><span>Motif Sortie</span></dt>
+                <dd>
+                    <span>{{sortie.motifSortie}}</span>
+                </dd>
+                <!-- <dt><span>Structure Id</span></dt>
+                <dd>
+                    <span>{{sortie.structureId}}</span>
+                </dd> -->
+                <dt><span>Produit</span></dt>
+                <dd>
+                    <span>{{sortie.produit?.libelle}}</span>
+                    <!-- <div *ngIf="sortie.produit">
+                        <a [routerLink]="['/produit', sortie.produit?.id, 'view']">{{sortie.produit?.id}}</a>
+                    </div> -->
+                </dd>
+                <dt><span>Quantité</span></dt>
+                <dd>
+                    <span>{{sortie.quantite}}</span>
+                </dd>
+                <!-- <dt><span>Detail Entree</span></dt>
+                <dd>
+                    <div *ngIf="sortie.detailEntree">
+                        <a [routerLink]="['/detail-entree', sortie.detailEntree?.id, 'view']">{{sortie.detailEntree?.id}}</a>
+                    </div>
+                </dd> -->
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+            </button>
+
+            <!-- <button type="button"
+                    [routerLink]="['/sortie', sortie.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button> -->
+        </div>
+    </div>
+</div>

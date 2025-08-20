@@ -1,0 +1,78 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="entree">
+            <h2>
+                <span>Visualisation de l'Entrée</span> [<b>{{entree.referenceBLivraison}}</b>]
+                <button type="submit" (click)="previousState()" class="btn btn-info float-right">
+                    <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+                </button>
+            </h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <table width='100%'>
+                    <tr>
+                        <td width='50%'>
+                            <dt><span>Date de Livraison</span></dt>
+                            <dd>
+                                <span>{{entree.dateBLivraison | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                            </dd>
+                            <dt><span>Quantité</span></dt>
+                            <dd>
+                                <span>{{entree.quantite?.toLocaleString('fr-FR')}}</span>
+                            </dd>                            
+                        </td>
+                        <td width='50%'>
+                            <dt><span>Réference Bordereau Livraison</span></dt>
+                            <dd>
+                                <span>{{entree.referenceBLivraison}}</span>
+                            </dd>
+                            <!-- <dt><span>Structure Id</span></dt>
+                            <dd>
+                                <span>{{entree.structureId}}</span>
+                            </dd> -->
+                            <dt><span>Produit</span></dt>
+                            <dd>
+                                <span>{{entree.produit?.libelle}}</span>
+                                <!-- <div *ngIf="entree.produit">
+                                    <a [routerLink]="['/produit', entree.produit?.id, 'view']">{{entree.produit?.id}}</a>
+                                </div> -->
+                            </dd>
+                        </td>
+                    </tr>
+                </table>
+            </dl>
+            <br />
+            <div *ngIf="detailEntrees">
+                <dt><span>Détail des Entrées</span></dt>
+                <br />
+                <ul class="hauteur">
+                    <div class="table-responsive" >
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: center;"><span>Numéro Entrée</span></th>
+                                    <th style="text-align: center;"><span>Référence</span></th>
+                                    <!-- <th style="text-align: center;"><span>Etat</span></th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let detailEntree of detailEntrees ;">
+                                    <td style="text-align: center;">{{detailEntree.numeroEntree}}</td>
+                                    <td style="text-align: center;">{{detailEntree.reference}}</td>
+                                    <!-- <td style="text-align: center;">{{detailEntree.etat}}</td> -->
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </ul>
+            </div>
+
+            <!-- <button type="button"
+                    [routerLink]="['/entree', entree.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button> -->
+        </div>
+    </div>
+</div>

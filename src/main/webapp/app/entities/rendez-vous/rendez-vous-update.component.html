@@ -1,0 +1,84 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+            <h2 id="jhi-rendez-vous-heading">Create or edit a Rendez Vous</h2>
+            <div>
+                <jhi-alert-error></jhi-alert-error>
+                <div class="form-group" [hidden]="!rendezVous.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="rendezVous.id" readonly />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="rendezVous.code" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_specialityCode">Speciality Code</label>
+                    <input type="text" class="form-control" name="specialityCode" id="field_specialityCode"
+                        [(ngModel)]="rendezVous.specialityCode" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_serviceCode">Service Code</label>
+                    <input type="text" class="form-control" name="serviceCode" id="field_serviceCode"
+                        [(ngModel)]="rendezVous.serviceCode" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_recipientCode">Recipient Code</label>
+                    <input type="text" class="form-control" name="recipientCode" id="field_recipientCode"
+                        [(ngModel)]="rendezVous.recipientCode" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_insuredCode">Insured Code</label>
+                    <input type="text" class="form-control" name="insuredCode" id="field_insuredCode"
+                        [(ngModel)]="rendezVous.insuredCode" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_beneficiaireCode">Beneficiaire Code</label>
+                    <input type="text" class="form-control" name="beneficiaireCode" id="field_beneficiaireCode"
+                        [(ngModel)]="rendezVous.beneficiaireCode" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_preferredDay">Preferred Day</label>
+                    <div class="input-group">
+                        <input id="field_preferredDay" type="text" class="form-control" name="preferredDay" ngbDatepicker  #preferredDayDp="ngbDatepicker" [(ngModel)]="rendezVous.preferredDay"
+                        />
+                        <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="preferredDayDp.toggle()"><fa-icon [icon]="'calendar-alt'"></fa-icon></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_preferredMoment">Preferred Moment</label>
+                    <input type="text" class="form-control" name="preferredMoment" id="field_preferredMoment"
+                        [(ngModel)]="rendezVous.preferredMoment" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_startTime">Start Time</label>
+                    <input type="text" class="form-control" name="startTime" id="field_startTime"
+                        [(ngModel)]="rendezVous.startTime" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_finishTime">Finish Time</label>
+                    <input type="text" class="form-control" name="finishTime" id="field_finishTime"
+                        [(ngModel)]="rendezVous.finishTime" />
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_status">Status</label>
+                    <input type="number" class="form-control" name="status" id="field_status"
+                        [(ngModel)]="rendezVous.status" />
+                </div>
+
+            </div>
+            <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary"  (click)="previousState()">
+                    <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+                </button>
+                <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                    <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

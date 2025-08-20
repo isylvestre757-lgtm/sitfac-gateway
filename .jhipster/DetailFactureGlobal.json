@@ -1,0 +1,30 @@
+{
+    "name": "DetailFactureGlobal",
+    "fields": [],
+    "relationships": [
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "factureIndividuel",
+            "otherEntityName": "factureIndividuel",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "detailFactureGlobal"
+        },
+        {
+            "relationshipType": "many-to-one",
+            "relationshipName": "factureGlobale",
+            "otherEntityName": "factureGlobale",
+            "otherEntityField": "id",
+            "otherEntityRelationshipName": "detailFactureGlobal"
+        }
+    ],
+    "changelogDate": "20190522122704",
+    "entityTableName": "detail_facture_global",
+    "dto": "no",
+    "pagination": "pagination",
+    "service": "no",
+    "jpaMetamodelFiltering": false,
+    "fluentMethods": true,
+    "clientRootFolder": "",
+    "applications": "*",
+    "skipServer": true
+}

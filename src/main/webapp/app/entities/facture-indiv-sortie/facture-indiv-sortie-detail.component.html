@@ -1,0 +1,33 @@
+<div class="row justify-content-center">
+    <div class="col-8">
+        <div *ngIf="factureIndivSortie">
+            <h2><span>Facture Indiv Sortie</span> {{factureIndivSortie.id}}</h2>
+            <hr>
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+                <dt><span>Facture Indiv Id</span></dt>
+                <dd>
+                    <span>{{factureIndivSortie.factureIndivId}}</span>
+                </dd>
+                <dt><span>Sortie</span></dt>
+                <dd>
+                    <div *ngIf="factureIndivSortie.sortie">
+                        <a [routerLink]="['/sortie', factureIndivSortie.sortie?.id, 'view']">{{factureIndivSortie.sortie?.id}}</a>
+                    </div>
+                </dd>
+            </dl>
+
+            <button type="submit"
+                    (click)="previousState()"
+                    class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+            </button>
+
+            <button type="button"
+                    [routerLink]="['/facture-indiv-sortie', factureIndivSortie.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+            </button>
+        </div>
+    </div>
+</div>
