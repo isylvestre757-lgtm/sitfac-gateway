@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: sn.cmu.sitfacgateway.service.UserServiceIntTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.669 s <<< FAILURE! - in sn.cmu.sitfacgateway.service.UserServiceIntTest
+assertThatResetKeyMustBeValid(sn.cmu.sitfacgateway.service.UserServiceIntTest)  Time elapsed: 0.115 s  <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting an empty Optional but was containing value: <User{login='johndoe', firstName='john', lastName='doe', email='johndoe@localhost', imageUrl='http://placehold.it/50x50', activated='true', langKey='en', activationKey='null'}>.
+	at sn.cmu.sitfacgateway.service.UserServiceIntTest.assertThatResetKeyMustBeValid(UserServiceIntTest.java:123)
+
+assertThatResetKeyMustNotBeOlderThan24Hours(sn.cmu.sitfacgateway.service.UserServiceIntTest)  Time elapsed: 0.091 s  <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting an empty Optional but was containing value: <User{login='johndoe', firstName='john', lastName='doe', email='johndoe@localhost', imageUrl='http://placehold.it/50x50', activated='true', langKey='en', activationKey='null'}>.
+	at sn.cmu.sitfacgateway.service.UserServiceIntTest.assertThatResetKeyMustNotBeOlderThan24Hours(UserServiceIntTest.java:109)
+

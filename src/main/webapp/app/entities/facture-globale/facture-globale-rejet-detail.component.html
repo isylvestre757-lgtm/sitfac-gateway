@@ -1,0 +1,102 @@
+<div class="row justify-content-center">
+  <div class="col-10">
+    <div *ngIf="factureGlobaleRejet">
+      <h2>
+        <span>Facture Globale Rejetée n°</span> {{ factureGlobaleRejet.id }}
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+
+      <div class="mb-4">
+        <dl class="row-md jh-entity-details">
+          <dt *ngIf="factureGlobaleRejet.factureGlobale"><span>Numéro facture globale :</span></dt>
+          <dd *ngIf="factureGlobaleRejet.factureGlobale"><span>{{ factureGlobaleRejet.factureGlobale.numero }}</span>
+          </dd>
+
+          <dt *ngIf="factureGlobaleRejet.factureGlobale"><span>Code facture globale :</span></dt>
+          <dd *ngIf="factureGlobaleRejet.factureGlobale"><span>{{ factureGlobaleRejet.factureGlobale.code }}</span></dd>
+
+          <dt><span>Date de rejet :</span></dt>
+          <dd><span>{{ factureGlobaleRejet.dateRejet | date: 'dd/MM/yyyy HH:mm' }}</span></dd>
+
+          <dt *ngIf="factureGlobaleRejet.motifRejetFacture"><span>Motif du rejet :</span></dt>
+          <dd *ngIf="factureGlobaleRejet.motifRejetFacture"><span>{{ factureGlobaleRejet.motifRejetFacture.libelle
+              }}</span></dd>
+
+          <dt><span>Commentaire :</span></dt>
+          <dd><span>{{ factureGlobaleRejet.commentaire }}</span></dd>
+
+          <dt><span>Nombre de factures individuelles rejetées :</span></dt>
+          <dd><span>{{ factureGlobaleRejet.facturesIndividuelles ? factureGlobaleRejet.facturesIndividuelles.length : 0
+              }}</span></dd>
+
+        </dl>
+
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead class="thead-dark">
+            <tr>
+              <th>ID</th>
+              <th>Numéro</th>
+              <th>Date émission</th>
+              <th>Montant</th>
+              <th>Assuré</th>
+              <th>État</th>
+              <th>Action</th>
+
+              <!-- Ajoute d'autres colonnes si besoin -->
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let f of facturesIndividuelles">
+              <tr>
+                <td>{{ f.id }}</td>
+                <td>{{ f.numero || f.dataParsed?.fiPDF?.numFacture }}</td>
+                <td>{{ f.dateEmission ? (f.dateEmission | date:'shortDate') : f.dataParsed?.fiPDF?.dateFacture }}</td>
+                <td>{{ f.montant || f.dataParsed?.fiPDF?.montantFacture }}</td>
+                <td>
+                  {{ f.personnePhysique?.prenom || f.dataParsed?.fiPDF?.prenomAssure }}
+                  {{ f.personnePhysique?.nom || f.dataParsed?.fiPDF?.nomAssure }}
+                </td>
+                <td [style.color]="f.etat === 'REJETE' ? 'red' : 'green'">
+                  {{ f.etat }}
+                </td>
+                <td style="display: flex; justify-content: space-evenly; font-size: 20px;">
+                  <i class="fa fa-info" [routerLink]="['/facture-globale/rejetees/detail', f.id]"></i>
+                  <i class="fa fa-trash" title="Supprimer"></i>
+                </td>
+              </tr>
+
+              <!-- ✅ Cette ligne s'affiche si f.prestations existe -->
+              <tr *ngIf="f.prestations && f.prestations.length">
+                <td colspan="7">
+                  <strong>Prestations :</strong>
+                  <ul>
+                    <li *ngFor="let p of f.prestations">
+                      {{ p.prestation }} - {{ p.qteNbreJour }} {{ p.mesure }} × {{ p.montant }} FCFA
+                      (Assureur: {{ p.partAssureur }} / Client: {{ p.partClient }})
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="mt-3">
+        <button type="button" (click)="previousState()" class="btn btn-info">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/facture-globale-rejet', factureGlobaleRejet.id, 'edit']"
+          class="btn btn-primary">
+          <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span>Modifier</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

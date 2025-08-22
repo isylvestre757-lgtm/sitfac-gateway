@@ -195,7 +195,7 @@ export class FactureIndividuelService {
         );
     }
     createFactureIndiv(factureIndivAvecDetail: FactureIndivAvecDetail): Observable<EntityResponseType5> {
-        factureIndivAvecDetail.fi = this.convertDateFromClient(factureIndivAvecDetail.fi);
+        //factureIndivAvecDetail.fi = this.convertDateFromClient(factureIndivAvecDetail.fi);
         return this.http
             .post<IDataResponseFactureIndiv>(this.resourceUrlCreateFactureIndiv, factureIndivAvecDetail, {
                 headers: this.header,
@@ -338,7 +338,7 @@ export class FactureIndividuelService {
     }
 
     affichePdf(id: number): Observable<Blob> {
-        let p = new HttpParams().set('id', '' + id);
+        const p = new HttpParams().set('id', '' + id);
         return this.http.get(this.resourceUrlAffichePdf, {
             params: p,
             headers: this.headerPdf,

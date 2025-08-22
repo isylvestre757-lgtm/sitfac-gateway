@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: sn.cmu.sitfacgateway.config.WebConfigurerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.661 s - in sn.cmu.sitfacgateway.config.WebConfigurerTest

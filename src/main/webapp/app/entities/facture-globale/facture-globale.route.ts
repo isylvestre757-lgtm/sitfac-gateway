@@ -11,6 +11,8 @@ import { FactureGlobaleComponent } from './facture-globale.component';
 import { FactureGlobaleDetailComponent } from './facture-globale-detail.component';
 import { FactureGlobaleUpdateComponent } from './facture-globale-update.component';
 import { FactureGlobaleDeletePopupComponent } from './facture-globale-delete-dialog.component';
+import { FactureGlobaleRejetComponent } from './facture-globale-rejet.component';
+import { FactureGlobaleRejetDetailComponent } from './facture-globale-rejet-detail.component';
 import { IFactureGlobale } from 'app/shared/model/facture-globale.model';
 import { FactureGlobaleEditionComponent } from './facture-globale-edition.component';
 import { FactureGlobaleGenerationPopupComponent } from './facture-globale-generation-dialog.component';
@@ -136,5 +138,29 @@ export const factureGlobalePopupRoute: Routes = [
         },
         canActivate: [UserRouteAccessService],
         outlet: 'popup'
+    },
+    {
+        path: 'rejetees',
+        component: FactureGlobaleRejetComponent,
+        resolve: {
+            factureGlobale: FactureGlobaleResolve
+        },
+        data: {
+            authorities: ['ROLE_USER'],
+            pageTitle: 'FactureGlobales'
+        },
+        canActivate: [UserRouteAccessService]
+    },
+    {
+        path: 'rejetees/detail/:id',
+        component: FactureGlobaleRejetDetailComponent,
+        resolve: {
+            factureGlobale: FactureGlobaleResolve
+        },
+        data: {
+            authorities: ['ROLE_USER'],
+            pageTitle: 'Détail Facture rejetée'
+        },
+        canActivate: [UserRouteAccessService]
     }
 ];

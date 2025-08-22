@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: sn.cmu.sitfacgateway.repository.CustomAuditEventRepositoryIntTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s - in sn.cmu.sitfacgateway.repository.CustomAuditEventRepositoryIntTest

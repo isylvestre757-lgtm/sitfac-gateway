@@ -51,7 +51,7 @@
         "rxjs": "6.3.3",
         "swagger-ui": "2.2.10",
         "ts-xlsx-export": "^1.0.1",
-        "tslib": "1.9.3",
+        "tslib": "^2.8.1",
         "zone.js": "0.8.26"
     },
     "devDependencies": {

@@ -41,7 +41,8 @@ export interface IFactureIndividuel {
     medecinTraitant?: string;
     ticketModerateur?: number;
     tiersPayant?: number;
-    natureFacture?: NatureFacture;
+    natureFacture?: string;
+    prestationsChoisies?: [];
     adhesion?: Adhesion;
     typeBeneficiaireId?: number;
     catTypeBeneficiaireId?: number;

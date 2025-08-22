@@ -1,0 +1,17 @@
+entity EnrolUser {
+    numeroEnrolement String
+    dateEnrolement LocalDate
+    userEnrolementId Long
+    structureId Long
+    numeroLecteurCarte String
+    numeroLecteurEmpreinte String
+    modeLecture String
+    modeIdentification String
+    typePiece String
+    numeroPiece String
+    dataObject String
+    etat String 
+}
+
+skipServer * 
+paginate * with pagination

@@ -1,6 +1,8 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { FactureGlobaleRejetComponent } from './facture-globale-rejet.component';
+import { FactureGlobaleRejetDetailComponent } from './facture-globale-rejet-detail.component';
 
 import { SitfacgatewaySharedModule } from 'app/shared';
 import {
@@ -28,6 +30,8 @@ const ENTITY_STATES = [...factureGlobaleRoute, ...factureGlobalePopupRoute];
     imports: [NgxSpinnerModule, SitfacgatewaySharedModule, RouterModule.forChild(ENTITY_STATES)],
     declarations: [
         FactureGlobaleComponent,
+        FactureGlobaleRejetDetailComponent,
+        FactureGlobaleRejetComponent,
         FactureGlobaleDistrictComponent,
         FactureGlobaleDetailComponent,
         FactureGlobaleUpdateComponent,
@@ -42,6 +46,8 @@ const ENTITY_STATES = [...factureGlobaleRoute, ...factureGlobalePopupRoute];
     ],
     entryComponents: [
         FactureGlobaleComponent,
+        FactureGlobaleRejetDetailComponent,
+        FactureGlobaleRejetComponent,
         FactureGlobaleDistrictComponent,
         FactureGlobaleUpdateComponent,
         FactureGlobaleEditionComponent,

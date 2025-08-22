@@ -1,0 +1,103 @@
+entity Categorie{
+    code String 
+    libelle String 
+
+} 
+
+entity Produit{
+    estIdentifiable Boolean
+} 
+ 
+entity Stock {
+  dateDerniereModif LocalDate
+  quantite Integer
+  dateEnregistrement LocalDate
+  userInsert Long
+  userUpdate Long
+  structureId Long
+}
+ 
+entity PrestationProduit{
+    quatite Integer
+}
+
+entity Entree {
+  dateEntree LocalDate
+  quantite Integer
+  referenceBLivraison String
+  structureId Long
+}
+
+entity Sortie {
+    dateSortie LocalDate
+    userInsert Long
+    referenceProduit String 
+    motifSortie String
+    structureId Long
+}
+
+entity DetailEntree {
+    numeroEntree String 
+    reference String
+    etat String
+}
+
+entity FactureIndivSortie {
+factureIndivId Long
+}
+
+entity PrestationProduit {
+    quantite Integer
+    prestationId Long
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    FactureIndivSortie {sortie} to Sortie
+}
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    Sortie {produit} to Produit
+    Sortie {detailEntree} to DetailEntree 
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    Entree{produit} to Produit
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    DetailEntree{entree} to Entree
+}
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    Produit {categorie} to Categorie
+}
+
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    Stock {produit} to Produit
+}
+/**
+ * Many to one relationship.
+ */
+relationship ManyToOne {
+    PrestationProduit {produit} to Produit
+}
+
+
+skipServer * 
+paginate * with pagination

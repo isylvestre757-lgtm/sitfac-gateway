@@ -1,6 +1,43 @@
 <div>
     <h2 id="page-heading"><span>Factures Globales en instance</span></h2>
 
+    <button class="btn btn-primary" (click)="isOpen = true">Importer Facture Global</button>
+
+    <div class="modal-backdrop" *ngIf="isOpen" (click)="isOpen = false"></div>
+
+    <div class="modal" *ngIf="isOpen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Importer Facture Global</h4>
+                <button class="close-btn" (click)="isOpen = false">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <h6>Choisissez le modèle de facture à télécharger</h6>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="btn btn-outline-success" (click)="downloadFile(files[0].path)">
+                        {{ files[0].name }}
+                    </button>
+                    <button class="btn btn-outline-success" (click)="downloadFile(files[1].path)">
+                        {{ files[1].name }}
+                    </button>
+                </div>
+
+                <div class="file-upload">
+                    <label for="fileInput">Charger le fichier :</label>
+                    <input type="file" accept=".xlsx" (change)="onFileSelected($event)" name="fileInput"/>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-cancel" (click)="onCancel(fileInput)">Annuler</button>
+                <!-- Bouton Import activé seulement si un fichier est choisi -->
+                <button class="btn-import" [disabled]="!selectedFile" (click)="importExcel()">Importer</button>
+            </div>
+        </div>
+    </div>
+
     <div class="row">
         <div class="col-md-7">
             <h4>Période émission</h4>
@@ -69,7 +106,8 @@
                         <td>{{ factureGlobale.insertDate | date: 'dd/MM/yyyy' }}</td>
                         <!-- <td>{{factureGlobale.typeBeneficiaire?.libelle}} </td> -->
                         <td>{{ factureGlobale.numero }}</td>
-                        <td>{{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</td>
+                        <td>{{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date:
+                            'dd/MM/yyyy' }}</td>
                         <!--
                             <td>{{factureGlobale.nbrFacturesIndiv?.toLocaleString('fr-FR')}} </td>
                             <td class="text-right">{{factureGlobale.nbrPatient?.toLocaleString('fr-FR')}} </td>
@@ -84,10 +122,13 @@
                             <div *ngIf="factureGlobale.etat === 'GENERE'">
                                 <span class="badge badge-warning">{{ factureGlobale.etat }} </span>
                             </div>
-                            <div *ngIf="factureGlobale.etat === 'ENVOYEAUMCD'"><span class="badge badge-info">Envoyé au MCD </span></div>
-                            <div *ngIf="factureGlobale.etat === 'ENVOYEAUSR'"><span class="badge badge-info">Envoyé au SR </span></div>
+                            <div *ngIf="factureGlobale.etat === 'ENVOYEAUMCD'"><span class="badge badge-info">Envoyé au
+                                    MCD </span></div>
+                            <div *ngIf="factureGlobale.etat === 'ENVOYEAUSR'"><span class="badge badge-info">Envoyé au
+                                    SR </span></div>
 
-                            <div *ngIf="factureGlobale.etat === 'ENVOYE'"><span class="badge badge-info">Envoyé à l'assureur </span></div>
+                            <div *ngIf="factureGlobale.etat === 'ENVOYE'"><span class="badge badge-info">Envoyé à
+                                    l'assureur </span></div>
 
                             <div *ngIf="factureGlobale.etat === 'RECEPTIONNE'">
                                 <span class="badge badge-secondary">{{ factureGlobale.etat }} </span>
@@ -107,60 +148,41 @@
                         </td>
                         <td class="text-right">
                             <div class="btn-group flex-btn-group-container">
-                                <button
-                                    type="submit"
-                                    [routerLink]="['/facture-globale', factureGlobale.id, 'view']"
-                                    class="btn btn-outline-info btn-sm"
-                                >
+                                <button type="submit" [routerLink]="['/facture-globale', factureGlobale.id, 'view']"
+                                    class="btn btn-outline-info btn-sm">
                                     <fa-icon [icon]="'eye'"></fa-icon>
                                     <span class="d-none d-md-inline">Détails</span>
                                 </button>
-                                <button
-                                    type="submit"
-                                    *ngIf="
+                                <button type="submit" *ngIf="
                                     
                                         factureGlobale.assureur.structure?.libelle !== 'CMU ASSUREUR CSU'  && 
                                         (factureGlobale.etat==='GENERE'||factureGlobale.etat==='REJETE')
-                                    "
-                                    (click)="sendFactureGlobale(factureGlobale)"
-                                    class="btn btn-outline-primary btn-sm"
-                                >
+                                    " (click)="sendFactureGlobale(factureGlobale)"
+                                    class="btn btn-outline-primary btn-sm">
                                     <fa-icon [icon]="'pencil-alt'"></fa-icon>
                                     <span class="d-none d-md-inline">Envoyer à l'assureur</span>
                                 </button>
 
-                                <button
-                                type="submit"
-                                *ngIf="
+                                <button type="submit" *ngIf="
                                     
                                     factureGlobale.assureur.structure?.libelle === 'CMU ASSUREUR CSU' &&
                                     factureGlobale.codeTypeStructure?.includes('EPS')
                                     && (factureGlobale.etat==='GENERE' || factureGlobale.etat==='REJETE')
-                                "
-                                (click)="sendFactureGlobale(factureGlobale)"
-                           
-                                class="btn btn-outline-primary btn-sm"
-                            >
-                                <fa-icon [icon]="'pencil-alt'"></fa-icon>
-                                <span class="d-none d-md-inline">Envoyer au SR</span>
-                            </button>
+                                " (click)="sendFactureGlobale(factureGlobale)" class="btn btn-outline-primary btn-sm">
+                                    <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                                    <span class="d-none d-md-inline">Envoyer au SR</span>
+                                </button>
 
-                            <button
-                            type="submit"
-                            *ngIf="
+                                <button type="submit" *ngIf="
                                
                                 factureGlobale.assureur.structure?.libelle === 'CMU ASSUREUR CSU' &&
                                 !factureGlobale.codeTypeStructure?.includes('EPS')
                                 && (factureGlobale.etat==='GENERE' || factureGlobale.etat==='REJETE')
-                            "
-                            (click)="sendFactureGlobale(factureGlobale)"
-                       
-                            class="btn btn-outline-primary btn-sm"
-                        >
-                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
-                            <span class="d-none d-md-inline">Envoyer au MCD</span>
-                        </button>
-                              <!--   <button
+                            " (click)="sendFactureGlobale(factureGlobale)" class="btn btn-outline-primary btn-sm">
+                                    <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                                    <span class="d-none d-md-inline">Envoyer au MCD</span>
+                                </button>
+                                <!--   <button
                                     type="submit"
                                     *ngIf="
                                         (isDistrict !== null && isDistrict === false) ||
@@ -193,23 +215,15 @@
                                         <span class="d-none d-md-inline">Envoyer au District</span>
                                     </button>
                                 -->
-                                <button
-                                    type="submit"
-                                    class="btn btn-outline-primary btn-sm"
-                                    (click)="export(factureGlobale)"
-                                    title="Exporter facture"
-                                >
+                                <button type="submit" class="btn btn-outline-primary btn-sm"
+                                    (click)="export(factureGlobale)" title="Exporter facture">
                                     <fa-icon [icon]="'save'"></fa-icon>
                                     <span class="d-none d-md-inline">Exporter</span>
                                 </button>
-                                <button
-                                    type="submit"
+                                <button type="submit"
                                     [routerLink]="['/', 'facture-globale', { outlets: { popup: factureGlobale.id + '/delete' } }]"
-                                    replaceUrl="true"
-                                    queryParamsHandling="merge"
-                                    [disabled]="factureGlobale.etat !== 'GENERE'"
-                                    class="btn btn-outline-danger btn-sm"
-                                >
+                                    replaceUrl="true" queryParamsHandling="merge"
+                                    [disabled]="factureGlobale.etat !== 'GENERE'" class="btn btn-outline-danger btn-sm">
                                     <fa-icon [icon]="'times'"></fa-icon>
                                     <span class="d-none d-md-inline">Supprimer</span>
                                 </button>
@@ -221,18 +235,12 @@
         </div>
         <div *ngIf="factureGlobales && factureGlobales.length">
             <div class="row justify-content-center">
-                <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+                <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5"
+                    [itemsPerPage]="itemsPerPage"></jhi-item-count>
             </div>
             <div class="row justify-content-center">
-                <ngb-pagination
-                    [collectionSize]="totalItems"
-                    [(page)]="page"
-                    [pageSize]="itemsPerPage"
-                    [maxSize]="5"
-                    [rotate]="true"
-                    [boundaryLinks]="true"
-                    (pageChange)="loadPage(page)"
-                ></ngb-pagination>
+                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5"
+                    [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
             </div>
         </div>
     </div>

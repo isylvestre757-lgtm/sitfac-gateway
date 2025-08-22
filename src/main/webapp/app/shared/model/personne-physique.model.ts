@@ -2,7 +2,12 @@ import { Moment } from 'moment';
 
 export const enum TypePiece {
     CIN = 'CIN',
-    PASSEPORT = 'PASSEPORT'
+    PASSEPORT = 'PASSEPORT',
+    PERMIS = 'PERMIS',
+    EXTRAIT_DE_NAISSANCE = 'EXTRAIT_DE_NAISSANCE',
+    CNI = 'CNI',
+    CARNET_VACCINATION = 'CARNET_VACCINATION',
+    CARTE_HOPITAL = 'CARTE_HOPITAL'
 }
 
 export interface IPersonnePhysique {
@@ -14,7 +19,7 @@ export interface IPersonnePhysique {
     adresse?: string;
     telephone?: string;
     piece?: string;
-    typePiece?: TypePiece;
+    typePiece?: string;
     immatriculation?: string;
     email?: string;
     genre?: string;
